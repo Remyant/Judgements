@@ -17,6 +17,8 @@ npm test    # runs the workflow tests in Node
 | `js/fees.js` | Compute estimate, 200% margin, equal split |
 | `js/config.js` | Placeholder rates, appeal limit, jurisdictions |
 | `js/services.js` | Stub adapters for the work owned elsewhere (see below) |
+| `js/billcheck.js` | Lawyer bill check: CSV parsing, a subset of the quick-check rules, letter text, demo and HTTP adapters for `services/billcheck` |
+| `js/billcheck-ui.js`, `js/billcheck-config.js` | Bill check screens (privilege warning, matter and engagement, entries with redaction, quote, report after release); set `BILLCHECK_BASE` to the website server's proxy to use the live service |
 | `test/workflow.test.mjs` | Full-flow tests: decline, top-up fee, 10 appeals, acceptance |
 
 ## The process

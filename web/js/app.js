@@ -4,6 +4,7 @@ import { CONFIG } from './config.js';
 import { quote, money, estimatePages } from './fees.js';
 import * as svc from './services.js';
 import * as W from './workflow.js';
+import { mountBills } from './billcheck-ui.js';
 
 {
 const KEY = 'judgingly.v1';
@@ -23,11 +24,13 @@ const catLabel = k => CONFIG.categories.find(([x, l]) => x === k || l === k)?.[1
 const pname = (c, id) => c.parties.find(p => p.id === id)?.name || '';
 
 /* ---------- routing ---------- */
-const VIEWS = ['home', 'start', 'case', 'privacy'];
+const VIEWS = ['home', 'start', 'case', 'privacy', 'bills'];
+let bills;
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   for (const s of document.querySelectorAll('[data-view]')) s.hidden = s.dataset.view !== v;
   if (v === 'case') renderCase();
+  if (v === 'bills') bills.render();
   window.scrollTo(0, 0);
 }
 document.addEventListener('click', e => {
@@ -406,7 +409,8 @@ $('case-root').addEventListener('click', async e => {
 /* ---------- boot ---------- */
 function start(data) {
   const d = data && Array.isArray(data.cases) ? data : load();
-  if (d && Array.isArray(d.cases)) S = { cases: d.cases, current: d.current, actor: d.actor || {}, draft: d.draft || null };
+  if (d && Array.isArray(d.cases)) S = { cases: d.cases, current: d.current, actor: d.actor || {}, draft: d.draft || null, bill: d.bill || null };
+  bills = mountBills(S, save);
   window.claude?.hot?.snapshot?.(() => S);
   calc(); renderPrivacy(); fillStart(); route();
   addEventListener('hashchange', route);
