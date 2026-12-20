@@ -1,0 +1,5 @@
+anthropic>=2.23
+fastapi>=0.168
+pydantic>=2.13
+uvicorn>=0.54
+pytest>=9

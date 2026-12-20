@@ -1,0 +1,612 @@
+{
+  "id": "rpt_example",
+  "billcheck_id": "bc_example",
+  "mode": "rules",
+  "status": "awaiting_costs_lawyer",
+  "currency": "AUD",
+  "headline": "We found 20 possible discrepancies on bills totalling AUD 21,097.50. About AUD 3,355.00 looks wrong on the face of the bills, and the firm should be asked to explain a further AUD 8,515.00. On this review, a fair total is likely between AUD 9,227.50 and AUD 17,742.50.",
+  "billed_total": 21097.5,
+  "likely_overcharge": 3355.0,
+  "queried": 8515.0,
+  "fair_range_low": 9227.5,
+  "fair_range_high": 17742.5,
+  "complexity": null,
+  "findings": [
+    {
+      "id": "F3",
+      "category": "duplicate",
+      "severity": "high",
+      "title": "E8 repeats E7",
+      "explanation": "Two entries on the same invoice have the same date, person, description and amount.",
+      "entry_ids": [
+        "E7",
+        "E8"
+      ],
+      "amount_billed": 5400.0,
+      "likely_overcharge": 2700.0,
+      "queried": 0.0,
+      "basis": "Billing the same work twice (ABA Formal Op. 93-379; fair and reasonable costs rules everywhere).",
+      "source": "rules"
+    },
+    {
+      "id": "F1",
+      "category": "arithmetic",
+      "severity": "high",
+      "title": "E20: amount does not equal time x rate",
+      "explanation": "0.4 h at 450.00 is 180.00, but the bill charges 280.00.",
+      "entry_ids": [
+        "E20"
+      ],
+      "amount_billed": 280.0,
+      "likely_overcharge": 100.0,
+      "queried": 0.0,
+      "basis": "A bill must add up.",
+      "source": "rules"
+    },
+    {
+      "id": "F2",
+      "category": "rate_mismatch",
+      "severity": "high",
+      "title": "E9: rate above the agreed rate",
+      "explanation": "Jane Smith is billed at 700.00/h; the agreed rate is 650.00/h.",
+      "entry_ids": [
+        "E9"
+      ],
+      "amount_billed": 700.0,
+      "likely_overcharge": 50.0,
+      "queried": 0.0,
+      "basis": "The firm may only charge the rates in the costs agreement unless it notified a change.",
+      "source": "rules"
+    },
+    {
+      "id": "F18",
+      "category": "vague_description",
+      "severity": "medium",
+      "title": "E14: description too vague to check",
+      "explanation": "\"Legal research\" does not say what was done.",
+      "entry_ids": [
+        "E14"
+      ],
+      "amount_billed": 3600.0,
+      "likely_overcharge": 0.0,
+      "queried": 3600.0,
+      "basis": "A client is entitled to enough detail to understand each charge (itemised bills).",
+      "source": "rules"
+    },
+    {
+      "id": "F14",
+      "category": "vague_description",
+      "severity": "medium",
+      "title": "E6: description too vague to check",
+      "explanation": "\"Review file\" does not say what was done.",
+      "entry_ids": [
+        "E6"
+      ],
+      "amount_billed": 1300.0,
+      "likely_overcharge": 0.0,
+      "queried": 1300.0,
+      "basis": "A client is entitled to enough detail to understand each charge (itemised bills).",
+      "source": "rules"
+    },
+    {
+      "id": "F11",
+      "category": "excessive_daily_hours",
+      "severity": "medium",
+      "title": "Tom Lee billed 14 h on 2026-02-21",
+      "explanation": "That is an unusually long day on one matter. Ask to see the time records for that day.",
+      "entry_ids": [
+        "E14",
+        "E15"
+      ],
+      "amount_billed": 6300.0,
+      "likely_overcharge": 0.0,
+      "queried": 900.0,
+      "basis": "A lawyer may not bill more time than was actually worked (ABA Formal Op. 93-379).",
+      "source": "rules"
+    },
+    {
+      "id": "F17",
+      "category": "training_or_reading_in",
+      "severity": "medium",
+      "title": "E13: getting a lawyer up to speed",
+      "explanation": "\"Reading in to file following handover\" looks like training or reading in, often because staff changed.",
+      "entry_ids": [
+        "E13"
+      ],
+      "amount_billed": 900.0,
+      "likely_overcharge": 0.0,
+      "queried": 900.0,
+      "basis": "Clients should not pay for a firm's staff changes or a lawyer learning basic law.",
+      "source": "rules"
+    },
+    {
+      "id": "F4",
+      "category": "multiple_attendance",
+      "severity": "medium",
+      "title": "E1 and E2: more than one lawyer at the same event",
+      "explanation": "Jane Smith and Tom Lee both charged for attending what looks like the same meeting, call or hearing on 2026-02-03.",
+      "entry_ids": [
+        "E1",
+        "E2"
+      ],
+      "amount_billed": 1650.0,
+      "likely_overcharge": 0.0,
+      "queried": 675.0,
+      "basis": "A client should pay for a second lawyer only if their attendance was reasonably necessary.",
+      "source": "rules"
+    },
+    {
+      "id": "F6",
+      "category": "block_billing",
+      "severity": "medium",
+      "title": "E3: several tasks lumped into one time entry",
+      "explanation": "4 tasks share one 4 h entry, so the time on each cannot be checked.",
+      "entry_ids": [
+        "E3"
+      ],
+      "amount_billed": 1800.0,
+      "likely_overcharge": 0.0,
+      "queried": 360.0,
+      "basis": "Block billing hides how long each task took; reviewing courts reduce it when tied to the affected entries (Welch v MetLife, 9th Cir. 2007). Ask for a breakdown.",
+      "source": "rules"
+    },
+    {
+      "id": "F16",
+      "category": "billing_for_billing",
+      "severity": "medium",
+      "title": "E11: time spent on the firm's own invoice",
+      "explanation": "\"Prepare invoice and discuss account with accounts team\"",
+      "entry_ids": [
+        "E11"
+      ],
+      "amount_billed": 325.0,
+      "likely_overcharge": 325.0,
+      "queried": 0.0,
+      "basis": "Preparing or explaining the firm's own bill is normally overhead, not chargeable work.",
+      "source": "rules"
+    },
+    {
+      "id": "F12",
+      "category": "vague_description",
+      "severity": "medium",
+      "title": "E4: description too vague to check",
+      "explanation": "\"Email to client\" does not say what was done.",
+      "entry_ids": [
+        "E4"
+      ],
+      "amount_billed": 225.0,
+      "likely_overcharge": 0.0,
+      "queried": 225.0,
+      "basis": "A client is entitled to enough detail to understand each charge (itemised bills).",
+      "source": "rules"
+    },
+    {
+      "id": "F13",
+      "category": "clerical_work",
+      "severity": "medium",
+      "title": "E5: clerical work charged as legal work",
+      "explanation": "\"Photocopy and scan documents for file\" is administrative work billed by a paralegal.",
+      "entry_ids": [
+        "E5"
+      ],
+      "amount_billed": 180.0,
+      "likely_overcharge": 180.0,
+      "queried": 0.0,
+      "basis": "Secretarial and clerical tasks are office overhead (Ontario: overhead is not compensable; ABA Formal Op. 93-379).",
+      "source": "rules"
+    },
+    {
+      "id": "F19",
+      "category": "overhead_disbursement",
+      "severity": "medium",
+      "title": "E18: office overhead charged as an expense",
+      "explanation": "\"Office sundries\" looks like a general office cost rather than an out-of-pocket expense for this matter.",
+      "entry_ids": [
+        "E18"
+      ],
+      "amount_billed": 150.0,
+      "likely_overcharge": 0.0,
+      "queried": 150.0,
+      "basis": "Overhead is part of the hourly rate; only matter-specific expenses are recoverable unless the costs agreement says otherwise.",
+      "source": "rules"
+    },
+    {
+      "id": "F8",
+      "category": "unit_inflation",
+      "severity": "medium",
+      "title": "Time looks billed in 15-minute blocks",
+      "explanation": "17 of 18 time entries are multiples of 15 minutes, although the agreement uses 6-minute units.",
+      "entry_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17"
+      ],
+      "amount_billed": 19667.5,
+      "likely_overcharge": 0.0,
+      "queried": 67.5,
+      "basis": "Quarter-hour minimums on short tasks inflate bills; reviewing courts have cut such time (Welch v MetLife, 9th Cir. 2007).",
+      "source": "rules"
+    },
+    {
+      "id": "F20",
+      "category": "estimate_overrun",
+      "severity": "medium",
+      "title": "Bills are 41% over the estimate",
+      "explanation": "Billed 21,097.50 against an estimate of 15,000.00. Ask when the firm told you the estimate had changed and why.",
+      "entry_ids": [],
+      "amount_billed": 21097.5,
+      "likely_overcharge": 0.0,
+      "queried": 0.0,
+      "basis": "Firms must update cost disclosure when the estimate changes significantly (AU Uniform Law s 175); in the EU an hourly-rate term without a usable estimate may not be transparent (C-395/21).",
+      "source": "rules"
+    },
+    {
+      "id": "F5",
+      "category": "internal_conference",
+      "severity": "low",
+      "title": "E16 and E17: two lawyers billing the same internal discussion",
+      "explanation": "Jane Smith and Tom Lee both charged for what looks like the same internal discussion on 2026-02-25.",
+      "entry_ids": [
+        "E16",
+        "E17"
+      ],
+      "amount_billed": 550.0,
+      "likely_overcharge": 0.0,
+      "queried": 225.0,
+      "basis": "Time lawyers spend talking to each other is often partly overhead; clients should not pay twice for one conversation without good reason.",
+      "source": "rules"
+    },
+    {
+      "id": "F15",
+      "category": "clerical_work",
+      "severity": "low",
+      "title": "E10: filing or service work at a lawyer's rate",
+      "explanation": "\"File statement of claim with the court registry\" is usually done by a clerk or paralegal, but was billed by a senior associate.",
+      "entry_ids": [
+        "E10"
+      ],
+      "amount_billed": 225.0,
+      "likely_overcharge": 0.0,
+      "queried": 112.5,
+      "basis": "Work should be billed at the rate of the most junior person who could properly do it.",
+      "source": "rules"
+    },
+    {
+      "id": "F9",
+      "category": "unit_inflation",
+      "severity": "low",
+      "title": "E4: long charge for a short email or call",
+      "explanation": "\"Email to client\" is billed at 0.5 h; a task like this usually takes about 0.3 h or less.",
+      "entry_ids": [
+        "E4"
+      ],
+      "amount_billed": 225.0,
+      "likely_overcharge": 0.0,
+      "queried": 99.0,
+      "basis": "Short tasks should be billed at the time they actually took.",
+      "source": "benchmark"
+    },
+    {
+      "id": "F7",
+      "category": "unit_inflation",
+      "severity": "low",
+      "title": "1 entries are not in the agreed 6-minute units",
+      "explanation": "The costs agreement uses 6-minute units, but these entries are not multiples of that.",
+      "entry_ids": [
+        "E12"
+      ],
+      "amount_billed": 112.5,
+      "likely_overcharge": 0.0,
+      "queried": 0.0,
+      "basis": "Time should be recorded in the agreed units.",
+      "source": "rules"
+    },
+    {
+      "id": "F10",
+      "category": "rounding_pattern",
+      "severity": "low",
+      "title": "Time looks estimated rather than recorded",
+      "explanation": "16 of 18 entries are whole or half hours.",
+      "entry_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17"
+      ],
+      "amount_billed": 19555.0,
+      "likely_overcharge": 0.0,
+      "queried": 0.0,
+      "basis": "Contemporaneous time records rarely fall on whole and half hours this often. Ask how time was recorded.",
+      "source": "rules"
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "E1",
+      "billed": 975.0,
+      "likely_overcharge": 0.0,
+      "queried": 0.0,
+      "finding_ids": [
+        "F4",
+        "F8",
+        "F10"
+      ]
+    },
+    {
+      "entry_id": "E2",
+      "billed": 675.0,
+      "likely_overcharge": 0.0,
+      "queried": 675.0,
+      "finding_ids": [
+        "F4",
+        "F8",
+        "F10"
+      ]
+    },
+    {
+      "entry_id": "E3",
+      "billed": 1800.0,
+      "likely_overcharge": 0.0,
+      "queried": 360.0,
+      "finding_ids": [
+        "F6",
+        "F8",
+        "F10"
+      ]
+    },
+    {
+      "entry_id": "E4",
+      "billed": 225.0,
+      "likely_overcharge": 0.0,
+      "queried": 225.0,
+      "finding_ids": [
+        "F8",
+        "F9",
+        "F10",
+        "F12"
+      ]
+    },
+    {
+      "entry_id": "E5",
+      "billed": 180.0,
+      "likely_overcharge": 180.0,
+      "queried": 0.0,
+      "finding_ids": [
+        "F8",
+        "F10",
+        "F13"
+      ]
+    },
+    {
+      "entry_id": "E6",
+      "billed": 1300.0,
+      "likely_overcharge": 0.0,
+      "queried": 1300.0,
+      "finding_ids": [
+        "F8",
+        "F10",
+        "F14"
+      ]
+    },
+    {
+      "entry_id": "E7",
+      "billed": 2700.0,
+      "likely_overcharge": 0.0,
+      "queried": 0.0,
+      "finding_ids": [
+        "F3",
+        "F8",
+        "F10"
+      ]
+    },
+    {
+      "entry_id": "E8",
+      "billed": 2700.0,
+      "likely_overcharge": 2700.0,
+      "queried": 0.0,
+      "finding_ids": [
+        "F3",
+        "F8",
+        "F10"
+      ]
+    },
+    {
+      "entry_id": "E9",
+      "billed": 700.0,
+      "likely_overcharge": 50.0,
+      "queried": 0.0,
+      "finding_ids": [
+        "F2",
+        "F8",
+        "F10"
+      ]
+    },
+    {
+      "entry_id": "E10",
+      "billed": 225.0,
+      "likely_overcharge": 0.0,
+      "queried": 112.5,
+      "finding_ids": [
+        "F8",
+        "F10",
+        "F15"
+      ]
+    },
+    {
+      "entry_id": "E11",
+      "billed": 325.0,
+      "likely_overcharge": 325.0,
+      "queried": 0.0,
+      "finding_ids": [
+        "F8",
+        "F10",
+        "F16"
+      ]
+    },
+    {
+      "entry_id": "E12",
+      "billed": 112.5,
+      "likely_overcharge": 0.0,
+      "queried": 67.5,
+      "finding_ids": [
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "entry_id": "E13",
+      "billed": 900.0,
+      "likely_overcharge": 0.0,
+      "queried": 900.0,
+      "finding_ids": [
+        "F8",
+        "F10",
+        "F17"
+      ]
+    },
+    {
+      "entry_id": "E14",
+      "billed": 3600.0,
+      "likely_overcharge": 0.0,
+      "queried": 3600.0,
+      "finding_ids": [
+        "F8",
+        "F10",
+        "F11",
+        "F18"
+      ]
+    },
+    {
+      "entry_id": "E15",
+      "billed": 2700.0,
+      "likely_overcharge": 0.0,
+      "queried": 900.0,
+      "finding_ids": [
+        "F8",
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "entry_id": "E16",
+      "billed": 325.0,
+      "likely_overcharge": 0.0,
+      "queried": 0.0,
+      "finding_ids": [
+        "F5",
+        "F8",
+        "F10"
+      ]
+    },
+    {
+      "entry_id": "E17",
+      "billed": 225.0,
+      "likely_overcharge": 0.0,
+      "queried": 225.0,
+      "finding_ids": [
+        "F5",
+        "F8",
+        "F10"
+      ]
+    },
+    {
+      "entry_id": "E18",
+      "billed": 150.0,
+      "likely_overcharge": 0.0,
+      "queried": 150.0,
+      "finding_ids": [
+        "F19"
+      ]
+    },
+    {
+      "entry_id": "E19",
+      "billed": 1000.0,
+      "likely_overcharge": 0.0,
+      "queried": 0.0,
+      "finding_ids": []
+    },
+    {
+      "entry_id": "E20",
+      "billed": 280.0,
+      "likely_overcharge": 100.0,
+      "queried": 0.0,
+      "finding_ids": [
+        "F1"
+      ]
+    }
+  ],
+  "counts": {
+    "duplicate": 1,
+    "arithmetic": 1,
+    "rate_mismatch": 1,
+    "vague_description": 3,
+    "excessive_daily_hours": 1,
+    "training_or_reading_in": 1,
+    "multiple_attendance": 1,
+    "block_billing": 1,
+    "billing_for_billing": 1,
+    "clerical_work": 2,
+    "overhead_disbursement": 1,
+    "unit_inflation": 3,
+    "estimate_overrun": 1,
+    "internal_conference": 1,
+    "rounding_pattern": 1
+  },
+  "remedy": {
+    "jurisdiction": "AU-NSW",
+    "regime": "Legal Profession Uniform Law (NSW, Victoria and WA)",
+    "fairness_test": "Legal costs must be proportionately and reasonably incurred, and proportionate and reasonable in amount (s 172). Relevant matters include the lawyer's skill, experience and seniority, the complexity, novelty or difficulty of the issues, the labour and responsibility involved, urgency, time spent, the quality of the work, and the retainer and the client's instructions. The firm must disclose its basis of charging and an estimate of total costs, and update it if it changes significantly (ss 174-175).",
+    "steps": [
+      "Ask the firm in writing for an itemised bill if you got a lump-sum bill (Uniform Law s 187).",
+      "Raise the possible discrepancies in this report with the firm and ask for a written explanation or reduction.",
+      "If unresolved, lodge a costs dispute with the local regulator (NSW Office of the Legal Services Commissioner, Victorian Legal Services Board + Commissioner, or WA Legal Practice Board) for an informal resolution.",
+      "Or apply to the court's costs assessment service (in NSW, the Supreme Court) for a binding costs assessment.",
+      "If an assessment cuts the bill by 15% or more, the firm usually pays the costs of the assessment (s 204)."
+    ],
+    "deadlines": [
+      "Costs dispute with the regulator: generally within 60 days after the costs become payable.",
+      "Costs assessment: within 12 months after the bill was given or payment was requested (s 198); later only if the tribunal finds it just and fair."
+    ],
+    "sources": [
+      "https://www.lawsociety.com.au/sites/default/files/2019-04/COSTS_CH04_170419_v2.pdf",
+      "https://www.olsc.nsw.gov.au/",
+      "https://supremecourt.nsw.gov.au/practice-procedure/costs/faqs-assessment.html"
+    ],
+    "verify_note": "Summary only, researched December 2026. Have a costs lawyer confirm it before you rely on a deadline."
+  },
+  "limitations": [
+    "This is an automated review of the bills you uploaded, not legal advice and not a costs assessment. Only a court costs assessor, regulator or fee arbitrator can decide what you must pay.",
+    "Every item is a possible discrepancy or a question for the firm. Many have innocent explanations, and the firm should be given the chance to explain before you draw conclusions.",
+    "We cannot see the firm's time records, its file, or work done for other clients, so we cannot confirm time was actually spent or not billed elsewhere.",
+    "This was a rules-only review. Reasonable-time comparisons use starting benchmarks and a complexity level of 3 (Moderately complex) set from the matter type or your own view, not an assessment of the matter itself. The full review assesses complexity and each entry's reasonable time."
+  ],
+  "reviewer_note": null,
+  "model": null,
+  "created_at": "2026-12-20T10:43:01Z"
+}

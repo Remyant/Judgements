@@ -1,0 +1,2085 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Judgingly bill checker",
+    "description": "Checks a lawyer's bill against the matter's complexity and reasonable time, and reports possible discrepancies.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/billchecks": {
+      "post": {
+        "summary": "Create",
+        "operationId": "create_v1_billchecks_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BillCheckIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillCheck"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billchecks/{bc_id}": {
+      "get": {
+        "summary": "Get",
+        "operationId": "get_v1_billchecks__bc_id__get",
+        "parameters": [
+          {
+            "name": "bc_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bc Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillCheck"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billchecks/{bc_id}/invoices": {
+      "post": {
+        "summary": "Add Invoice",
+        "operationId": "add_invoice_v1_billchecks__bc_id__invoices_post",
+        "parameters": [
+          {
+            "name": "bc_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bc Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvoiceIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invoice"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billchecks/{bc_id}/entries/{entry_id}": {
+      "patch": {
+        "summary": "Patch Entry",
+        "description": "Let the client redact a narrative (privilege) or correct a transcription.",
+        "operationId": "patch_entry_v1_billchecks__bc_id__entries__entry_id__patch",
+        "parameters": [
+          {
+            "name": "bc_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bc Id"
+            }
+          },
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entry Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntryPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entry"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billchecks/{bc_id}/estimate": {
+      "post": {
+        "summary": "Estimate",
+        "operationId": "estimate_v1_billchecks__bc_id__estimate_post",
+        "parameters": [
+          {
+            "name": "bc_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bc Id"
+            }
+          },
+          {
+            "name": "pdf_pages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Pdf Pages"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billchecks/{bc_id}/review": {
+      "post": {
+        "summary": "Review",
+        "operationId": "review_v1_billchecks__bc_id__review_post",
+        "parameters": [
+          {
+            "name": "bc_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bc Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ReviewIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billchecks/{bc_id}/report": {
+      "get": {
+        "summary": "Get Report",
+        "operationId": "get_report_v1_billchecks__bc_id__report_get",
+        "parameters": [
+          {
+            "name": "bc_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bc Id"
+            }
+          },
+          {
+            "name": "report_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Report Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billchecks/{bc_id}/report/release": {
+      "post": {
+        "summary": "Release",
+        "description": "A licensed costs lawyer has checked the report; the client may now see it.",
+        "operationId": "release_v1_billchecks__bc_id__report_release_post",
+        "parameters": [
+          {
+            "name": "bc_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bc Id"
+            }
+          },
+          {
+            "name": "report_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Report Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billchecks/{bc_id}/letter": {
+      "get": {
+        "summary": "Get Letter",
+        "operationId": "get_letter_v1_billchecks__bc_id__letter_get",
+        "parameters": [
+          {
+            "name": "bc_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bc Id"
+            }
+          },
+          {
+            "name": "report_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Report Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/remedies/{jurisdiction}": {
+      "get": {
+        "summary": "Remedies",
+        "description": "How a client can formally challenge a bill in a region, with deadlines.",
+        "operationId": "remedies_v1_remedies__jurisdiction__get",
+        "parameters": [
+          {
+            "name": "jurisdiction",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remedy"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BillCheck": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "client_name": {
+            "type": "string",
+            "title": "Client Name"
+          },
+          "matter": {
+            "$ref": "#/components/schemas/Matter"
+          },
+          "engagement": {
+            "$ref": "#/components/schemas/Engagement"
+          },
+          "invoices": {
+            "items": {
+              "$ref": "#/components/schemas/Invoice"
+            },
+            "type": "array",
+            "title": "Invoices"
+          },
+          "reports": {
+            "items": {
+              "$ref": "#/components/schemas/Report"
+            },
+            "type": "array",
+            "title": "Reports"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "client_name",
+          "matter"
+        ],
+        "title": "BillCheck"
+      },
+      "BillCheckIn": {
+        "properties": {
+          "client_name": {
+            "type": "string",
+            "title": "Client Name"
+          },
+          "matter": {
+            "$ref": "#/components/schemas/Matter"
+          },
+          "engagement": {
+            "$ref": "#/components/schemas/Engagement",
+            "default": {
+              "timekeepers": [],
+              "billing_increment_minutes": 6
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "client_name",
+          "matter"
+        ],
+        "title": "BillCheckIn"
+      },
+      "Category": {
+        "type": "string",
+        "enum": [
+          "arithmetic",
+          "invoice_total",
+          "rate_mismatch",
+          "rate_increase",
+          "duplicate",
+          "multiple_attendance",
+          "internal_conference",
+          "block_billing",
+          "unit_inflation",
+          "rounding_pattern",
+          "excessive_daily_hours",
+          "clerical_work",
+          "overhead_disbursement",
+          "billing_for_billing",
+          "vague_description",
+          "training_or_reading_in",
+          "outside_engagement",
+          "estimate_overrun",
+          "excessive_time",
+          "unnecessary_work",
+          "seniority_mismatch",
+          "redacted"
+        ],
+        "title": "Category"
+      },
+      "ComplexityAssessment": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "title": "Level",
+            "description": "1 routine, 2 standard, 3 moderately complex, 4 complex, 5 exceptional"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "factors": {
+            "items": {
+              "$ref": "#/components/schemas/FactorScore"
+            },
+            "type": "array",
+            "title": "Factors"
+          },
+          "expected_staffing": {
+            "type": "string",
+            "title": "Expected Staffing",
+            "description": "Who should reasonably do the work: seniority and number of lawyers"
+          },
+          "phases": {
+            "items": {
+              "$ref": "#/components/schemas/PhaseHours"
+            },
+            "type": "array",
+            "title": "Phases"
+          },
+          "total_reasonable_hours_low": {
+            "type": "number",
+            "title": "Total Reasonable Hours Low"
+          },
+          "total_reasonable_hours_high": {
+            "type": "number",
+            "title": "Total Reasonable Hours High"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "label",
+          "reasons",
+          "factors",
+          "expected_staffing",
+          "phases",
+          "total_reasonable_hours_low",
+          "total_reasonable_hours_high"
+        ],
+        "title": "ComplexityAssessment"
+      },
+      "Engagement": {
+        "properties": {
+          "timekeepers": {
+            "items": {
+              "$ref": "#/components/schemas/Timekeeper"
+            },
+            "type": "array",
+            "title": "Timekeepers"
+          },
+          "billing_increment_minutes": {
+            "type": "integer",
+            "title": "Billing Increment Minutes",
+            "description": "Agreed time unit: 6 is usual in AU/NZ/CA/US",
+            "default": 6
+          },
+          "estimate_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate Total",
+            "description": "Total estimate of costs the firm gave"
+          },
+          "estimate_revised": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate Revised",
+            "description": "Latest revised estimate, if any"
+          },
+          "fixed_fee": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fixed Fee"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "tax_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tax Rate",
+            "description": "GST/VAT/HST rate as a fraction, e.g. 0.10"
+          },
+          "agreement_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agreement Text",
+            "description": "Text of the costs agreement, if supplied"
+          }
+        },
+        "type": "object",
+        "title": "Engagement",
+        "description": "What the client agreed with the law firm (costs agreement / engagement letter)."
+      },
+      "Entry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "E1, E2 ... unique within the bill check"
+          },
+          "invoice_id": {
+            "type": "string",
+            "title": "Invoice Id",
+            "default": ""
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "timekeeper": {
+            "type": "string",
+            "title": "Timekeeper",
+            "default": ""
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "partner",
+                  "special_counsel",
+                  "senior_associate",
+                  "associate",
+                  "junior_lawyer",
+                  "paralegal",
+                  "law_clerk",
+                  "secretary",
+                  "barrister",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "time",
+              "disbursement",
+              "fixed"
+            ],
+            "title": "Kind",
+            "default": "time"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hours"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate"
+          },
+          "amount": {
+            "type": "number",
+            "title": "Amount",
+            "default": 0.0
+          },
+          "task_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Code",
+            "description": "UTBMS/LEDES task code if the bill has one"
+          },
+          "redacted": {
+            "type": "boolean",
+            "title": "Redacted",
+            "description": "Client redacted the narrative to protect privilege",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "Entry"
+      },
+      "EntryIn": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "timekeeper": {
+            "type": "string",
+            "title": "Timekeeper",
+            "default": ""
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "time",
+              "disbursement",
+              "fixed"
+            ],
+            "title": "Kind",
+            "default": "time"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hours"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "task_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Code"
+          },
+          "redacted": {
+            "type": "boolean",
+            "title": "Redacted",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "EntryIn"
+      },
+      "EntryOutcome": {
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "title": "Entry Id"
+          },
+          "billed": {
+            "type": "number",
+            "title": "Billed"
+          },
+          "likely_overcharge": {
+            "type": "number",
+            "title": "Likely Overcharge"
+          },
+          "queried": {
+            "type": "number",
+            "title": "Queried"
+          },
+          "finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Finding Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entry_id",
+          "billed",
+          "likely_overcharge",
+          "queried",
+          "finding_ids"
+        ],
+        "title": "EntryOutcome"
+      },
+      "EntryPatch": {
+        "properties": {
+          "redacted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Redacted"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "title": "EntryPatch"
+      },
+      "FactorScore": {
+        "properties": {
+          "factor": {
+            "type": "string",
+            "title": "Factor"
+          },
+          "assessment": {
+            "type": "string",
+            "title": "Assessment"
+          },
+          "supports_fee": {
+            "type": "string",
+            "enum": [
+              "supports",
+              "neutral",
+              "against"
+            ],
+            "title": "Supports Fee"
+          }
+        },
+        "type": "object",
+        "required": [
+          "factor",
+          "assessment",
+          "supports_fee"
+        ],
+        "title": "FactorScore",
+        "description": "One recognised fair-fee factor (time, skill, complexity, urgency, importance,\nexperience, estimate, market rate) and how it bears on this bill."
+      },
+      "Finding": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "info"
+            ],
+            "title": "Severity"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "entry_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Entry Ids"
+          },
+          "amount_billed": {
+            "type": "number",
+            "title": "Amount Billed",
+            "description": "Total billed on the entries concerned",
+            "default": 0.0
+          },
+          "likely_overcharge": {
+            "type": "number",
+            "title": "Likely Overcharge",
+            "description": "Amount that looks wrong on the face of the bill",
+            "default": 0.0
+          },
+          "queried": {
+            "type": "number",
+            "title": "Queried",
+            "description": "Amount the firm should be asked to justify",
+            "default": 0.0
+          },
+          "basis": {
+            "type": "string",
+            "title": "Basis",
+            "description": "Principle or rule the finding rests on",
+            "default": ""
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "benchmark",
+              "ai"
+            ],
+            "title": "Source",
+            "default": "rules"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "severity",
+          "title",
+          "explanation"
+        ],
+        "title": "Finding"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Invoice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Number"
+          },
+          "issued_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issued On"
+          },
+          "period_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period Start"
+          },
+          "period_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period End"
+          },
+          "stated_subtotal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stated Subtotal"
+          },
+          "stated_tax": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stated Tax"
+          },
+          "stated_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stated Total"
+          },
+          "source_format": {
+            "type": "string",
+            "enum": [
+              "entries",
+              "csv",
+              "ledes1998b",
+              "text",
+              "pdf"
+            ],
+            "title": "Source Format",
+            "default": "entries"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            },
+            "type": "array",
+            "title": "Entries"
+          },
+          "uploaded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Uploaded At"
+          }
+        },
+        "type": "object",
+        "title": "Invoice"
+      },
+      "InvoiceIn": {
+        "properties": {
+          "number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Number"
+          },
+          "issued_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issued On"
+          },
+          "period_start": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period Start"
+          },
+          "period_end": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period End"
+          },
+          "stated_subtotal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stated Subtotal"
+          },
+          "stated_tax": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stated Tax"
+          },
+          "stated_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stated Total"
+          },
+          "entries": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/EntryIn"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entries"
+          },
+          "csv": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Csv"
+          },
+          "ledes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ledes"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "pdf_base64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pdf Base64"
+          },
+          "pages": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pages"
+          }
+        },
+        "type": "object",
+        "title": "InvoiceIn",
+        "description": "Give exactly one of entries, csv, ledes, text or pdf_base64."
+      },
+      "Matter": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "What the lawyer was engaged to do, and what happened"
+          },
+          "matter_type": {
+            "type": "string",
+            "enum": [
+              "litigation",
+              "family",
+              "criminal",
+              "employment",
+              "commercial",
+              "property",
+              "conveyancing",
+              "wills_estates",
+              "immigration",
+              "personal_injury",
+              "insolvency",
+              "intellectual_property",
+              "regulatory",
+              "other"
+            ],
+            "title": "Matter Type",
+            "default": "other"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction",
+            "description": "AU-NSW, NZ, CA-ON, US-CA, EU-DE ..."
+          },
+          "law_firm": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Law Firm"
+          },
+          "amount_at_stake": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount At Stake"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "default": "AUD"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "urgent",
+              "very_urgent"
+            ],
+            "title": "Urgency",
+            "default": "normal"
+          },
+          "client_complexity_view": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Complexity View",
+            "description": "Client's own view of complexity, 1 routine to 5 exceptional"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "description",
+          "jurisdiction"
+        ],
+        "title": "Matter",
+        "description": "What the client tells us about the legal work they were billed for."
+      },
+      "PhaseHours": {
+        "properties": {
+          "phase": {
+            "type": "string",
+            "title": "Phase"
+          },
+          "reasonable_hours_low": {
+            "type": "number",
+            "title": "Reasonable Hours Low"
+          },
+          "reasonable_hours_high": {
+            "type": "number",
+            "title": "Reasonable Hours High"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phase",
+          "reasonable_hours_low",
+          "reasonable_hours_high",
+          "note"
+        ],
+        "title": "PhaseHours"
+      },
+      "ReleaseIn": {
+        "properties": {
+          "reviewer": {
+            "type": "string",
+            "title": "Reviewer"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reviewer"
+        ],
+        "title": "ReleaseIn"
+      },
+      "Remedy": {
+        "properties": {
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction"
+          },
+          "regime": {
+            "type": "string",
+            "title": "Regime"
+          },
+          "fairness_test": {
+            "type": "string",
+            "title": "Fairness Test"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "deadlines": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Deadlines"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "verify_note": {
+            "type": "string",
+            "title": "Verify Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "jurisdiction",
+          "regime",
+          "fairness_test",
+          "steps",
+          "deadlines",
+          "sources",
+          "verify_note"
+        ],
+        "title": "Remedy"
+      },
+      "Report": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "billcheck_id": {
+            "type": "string",
+            "title": "Billcheck Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "ai"
+            ],
+            "title": "Mode"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "awaiting_costs_lawyer",
+              "released"
+            ],
+            "title": "Status",
+            "default": "draft"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "headline": {
+            "type": "string",
+            "title": "Headline"
+          },
+          "billed_total": {
+            "type": "number",
+            "title": "Billed Total"
+          },
+          "likely_overcharge": {
+            "type": "number",
+            "title": "Likely Overcharge"
+          },
+          "queried": {
+            "type": "number",
+            "title": "Queried"
+          },
+          "fair_range_low": {
+            "type": "number",
+            "title": "Fair Range Low",
+            "description": "Billed minus likely overcharge minus everything queried"
+          },
+          "fair_range_high": {
+            "type": "number",
+            "title": "Fair Range High",
+            "description": "Billed minus likely overcharge"
+          },
+          "complexity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComplexityAssessment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/EntryOutcome"
+            },
+            "type": "array",
+            "title": "Entries"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Counts"
+          },
+          "remedy": {
+            "$ref": "#/components/schemas/Remedy"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "reviewer_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer Note"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "billcheck_id",
+          "mode",
+          "currency",
+          "headline",
+          "billed_total",
+          "likely_overcharge",
+          "queried",
+          "fair_range_low",
+          "fair_range_high",
+          "findings",
+          "entries",
+          "counts",
+          "remedy",
+          "limitations"
+        ],
+        "title": "Report"
+      },
+      "ReviewIn": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "ai"
+            ],
+            "title": "Mode",
+            "default": "ai"
+          }
+        },
+        "type": "object",
+        "title": "ReviewIn"
+      },
+      "Timekeeper": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "initials": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Initials"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "partner",
+              "special_counsel",
+              "senior_associate",
+              "associate",
+              "junior_lawyer",
+              "paralegal",
+              "law_clerk",
+              "secretary",
+              "barrister",
+              "other"
+            ],
+            "title": "Role",
+            "default": "other"
+          },
+          "agreed_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agreed Rate",
+            "description": "Agreed hourly rate, before tax"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "Timekeeper",
+        "description": "A person who bills time on the matter, with the rate the client agreed to."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

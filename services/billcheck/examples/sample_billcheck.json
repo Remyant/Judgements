@@ -1,0 +1,23 @@
+{
+  "client_name": "Sam Client",
+  "matter": {
+    "title": "Recovery of unpaid invoices from a former customer",
+    "description": "A small business is owed AUD 60,000 by a former customer. The firm was engaged to send a letter of demand and, if unpaid, start proceedings in the NSW District Court. A defence was filed disputing the quality of the goods.",
+    "matter_type": "litigation",
+    "jurisdiction": "AU-NSW",
+    "law_firm": "Example Lawyers",
+    "amount_at_stake": 60000,
+    "currency": "AUD"
+  },
+  "engagement": {
+    "timekeepers": [
+      {"name": "Jane Smith", "initials": "JS", "role": "partner", "agreed_rate": 650},
+      {"name": "Tom Lee", "initials": "TL", "role": "senior_associate", "agreed_rate": 450},
+      {"name": "Amy Wu", "initials": "AW", "role": "paralegal", "agreed_rate": 180}
+    ],
+    "billing_increment_minutes": 6,
+    "estimate_total": 15000,
+    "start_date": "2026-02-01",
+    "tax_rate": 0.10
+  }
+}
