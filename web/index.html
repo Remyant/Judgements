@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judgingly</title>
+<meta name="claude:search" content="Prototype website for Judgingly, an online arbitration service for contract disputes. Visitors read how the process works and estimate the fee, then register a dispute, invite the other party, accept the privacy policy, e-sign an arbitration agreement, upload documents, pay a compute-based fee, give further evidence, receive a reasoned decision and appeal up to ten times. Deep teal hero with a drawn balance scale, white pages and a case workspace with a stage tracker. Similar to online dispute resolution or e-arbitration portals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Judgingly home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--seal)"/><path d="M9 12h14M16 8v16M11 24h10M9 12l-3 6h6zM23 12l-3 6h6z" stroke="#fff" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+      Judgingly
+    </a>
+    <nav class="links">
+      <button class="link" data-go="how">How it works</button>
+      <button class="link" data-go="fees">Fees</button>
+      <a class="link" href="#privacy">Privacy</a>
+      <a class="link" href="#case">My case</a>
+      <a class="btn small" href="#start">Register a dispute</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section data-view="home">
+  <div class="hero band">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Settle a contract dispute fairly, cheaply and quickly</h1>
+        <p class="lede">Judgingly is arbitration you agree to online. Both sides upload their documents, pay only for the computing it takes to review them, and receive a written decision with every reason set out. Disagree with it? Appeal, up to ten times.</p>
+        <div class="row">
+          <a class="btn seal" href="#start">Register a dispute</a>
+          <button class="btn ghost" data-go="how">See how it works</button>
+        </div>
+        <p class="fine">Prototype. Judgingly is not yet accepting real disputes and nothing here is legal advice.</p>
+      </div>
+      <svg class="scale" viewBox="0 0 520 440" role="img" aria-label="A balance scale weighing two stacks of documents">
+        <defs>
+          <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#f1e3c0"/><stop offset="1" stop-color="#c9a865"/></linearGradient>
+          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8b90"/><stop offset="1" stop-color="#0b5d63"/></linearGradient>
+        </defs>
+        <circle cx="270" cy="200" r="190" fill="url(#glow)"/>
+        <ellipse cx="260" cy="412" rx="170" ry="16" fill="#073f43"/>
+        <!-- base and pillar -->
+        <path d="M180 405q0-30 80-34 80 4 80 34z" fill="url(#brass)"/>
+        <path d="M260 371q-46 4-70 22" stroke="#fff8e6" stroke-width="3" fill="none" opacity=".7"/>
+        <rect x="250" y="96" width="20" height="280" rx="6" fill="url(#brass)"/>
+        <rect x="263" y="96" width="7" height="280" rx="3" fill="#a88845" opacity=".6"/>
+        <circle cx="260" cy="88" r="20" fill="url(#brass)"/>
+        <circle cx="254" cy="82" r="6" fill="#fff8e6" opacity=".8"/>
+        <!-- beam, tilted slightly -->
+        <g transform="rotate(-4 260 100)">
+          <rect x="70" y="94" width="380" height="12" rx="6" fill="url(#brass)"/>
+          <rect x="70" y="102" width="380" height="4" rx="2" fill="#a88845" opacity=".6"/>
+          <circle cx="78" cy="100" r="9" fill="#c9a865"/><circle cx="442" cy="100" r="9" fill="#c9a865"/>
+        </g>
+        <!-- left pan (higher) -->
+        <g>
+          <path d="M80 112 L40 262 M80 112 L120 262" stroke="#e9d6a6" stroke-width="2.5"/>
+          <path d="M28 262h104q-8 30-52 30t-52-30z" fill="url(#brass)"/>
+          <path d="M32 266h96" stroke="#fff8e6" stroke-width="2" opacity=".7"/>
+          <g transform="translate(46 210)">
+            <rect x="0" y="34" width="68" height="18" rx="2" fill="#dfe9e8"/><rect x="4" y="18" width="62" height="18" rx="2" fill="#fff"/><rect x="-2" y="2" width="66" height="18" rx="2" fill="#eef4f3"/>
+            <path d="M6 10h40M10 26h44M6 42h48" stroke="#9fb8b8" stroke-width="2"/>
+          </g>
+        </g>
+        <!-- right pan (lower) -->
+        <g>
+          <path d="M440 76 L400 290 M440 76 L480 290" stroke="#e9d6a6" stroke-width="2.5"/>
+          <path d="M388 290h104q-8 30-52 30t-52-30z" fill="url(#brass)"/>
+          <path d="M392 294h96" stroke="#fff8e6" stroke-width="2" opacity=".7"/>
+          <g transform="translate(404 222)">
+            <rect x="0" y="50" width="72" height="18" rx="2" fill="#dfe9e8"/><rect x="2" y="34" width="68" height="18" rx="2" fill="#fff"/><rect x="-3" y="18" width="70" height="18" rx="2" fill="#eef4f3"/><rect x="5" y="2" width="64" height="18" rx="2" fill="#fff"/>
+            <path d="M10 10h40M6 26h50M10 42h44M6 58h46" stroke="#9fb8b8" stroke-width="2"/>
+          </g>
+        </g>
+        <!-- signed agreement with seal -->
+        <g transform="translate(300 300) rotate(6)">
+          <rect x="0" y="0" width="120" height="92" rx="4" fill="#fbfdfc"/>
+          <path d="M14 18h80M14 32h92M14 46h70" stroke="#b8cccc" stroke-width="3"/>
+          <path d="M14 72q14-14 24 0t22-4" stroke="#14161a" stroke-width="2" fill="none"/>
+          <circle cx="96" cy="70" r="15" fill="#c2412d"/><circle cx="96" cy="70" r="9" fill="none" stroke="#f6c9bf" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="band" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">One party starts the case. Nothing proceeds until every party has agreed and signed.</p>
+      <ol class="steps">
+        <li><b>Register the dispute</b><span>Describe what went wrong under the contract and who the other parties are.</span></li>
+        <li><b>The other side is invited</b><span>They are told about the dispute and asked to resolve it here instead of in court.</span></li>
+        <li><b>Everyone signs</b><span>All parties accept the privacy policy and e-sign an agreement to arbitrate.</span></li>
+        <li><b>Upload documents</b><span>Each side uploads the contract, correspondence, invoices and any other evidence.</span></li>
+        <li><b>Assessment and fee</b><span>We set out what is agreed, what is disputed and the scope, then quote the fee, split equally.</span></li>
+        <li><b>Last call for evidence</b><span>Each side is asked if there is anything more. New material can be answered by the other side.</span></li>
+        <li><b>Reasoned decision</b><span>A summary first, then the decision, then the detailed reasons and the law relied on.</span></li>
+        <li><b>Appeal if you disagree</b><span>Lodge grounds and new evidence, and the process runs again. Up to ten appeals.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="band paper">
+    <div class="wrap">
+      <h2>Why agree to Judgingly instead of going to court</h2>
+      <p class="sub">If the other side won't join, the person who registered the dispute can still go to court. For most contract disputes that is the slower and costlier road.</p>
+      <div class="vs">
+        <div class="vs-col">
+          <h3>Judgingly</h3>
+          <ul>
+            <li><b>Cost</b> You pay only for the computing it takes to review your documents, plus our margin. The quote comes before any work starts.</li>
+            <li><b>Time</b> No hearing dates to wait for. The case moves as soon as both sides have uploaded and paid.</li>
+            <li><b>Reasons</b> Every decision explains each finding, the evidence relied on and the law applied.</li>
+            <li><b>Appeals</b> Up to ten, each with new evidence, at the same transparent price.</li>
+          </ul>
+        </div>
+        <div class="vs-col court">
+          <h3>Court</h3>
+          <ul>
+            <li><b>Cost</b> Filing fees, lawyers' fees and, if you lose, often the other side's costs too.</li>
+            <li><b>Time</b> Contested cases can take months or years to reach a hearing.</li>
+            <li><b>Reasons</b> Quality and depth of reasons vary from case to case.</li>
+            <li><b>Appeals</b> Usually limited, slow and expensive, often needing permission.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="fees">
+    <div class="wrap fee-grid">
+      <div>
+        <h2>The fee is the computing, plus a margin, split between you</h2>
+        <p>We estimate the compute needed to read and analyse every page your case involves, several times over, and research the law. The fee is that cost plus a 200% margin, so three times the compute cost, shared equally by the parties. Each appeal is quoted the same way for its new material.</p>
+        <p class="fine">Rates in this prototype are placeholders, not real prices.</p>
+      </div>
+      <div class="calc">
+        <label for="c-docs">Documents <output id="o-docs">24</output></label>
+        <input type="range" id="c-docs" min="1" max="300" value="24">
+        <label for="c-pages">Average pages each <output id="o-pages">8</output></label>
+        <input type="range" id="c-pages" min="1" max="200" value="8">
+        <label for="c-parties">Parties <output id="o-parties">2</output></label>
+        <input type="range" id="c-parties" min="2" max="8" value="2">
+        <div class="big" id="c-share">–</div>
+        <div class="muted" id="c-detail"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band teal">
+    <div class="wrap two">
+      <div>
+        <h2>Your data, and how it trains Judgingly</h2>
+        <p>Every party must accept the privacy policy before a case starts. That includes agreeing that case material may be used to train and improve Judgingly, with names and contact details removed first. Everything you upload is shared with the other parties.</p>
+      </div>
+      <div class="end"><a class="btn ghost" href="#privacy">Read the privacy policy</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section data-view="start" hidden>
+  <div class="band">
+    <div class="wrap narrow">
+      <h1>Register a dispute</h1>
+      <p class="sub">The other parties are notified as soon as you submit. Nothing is decided until everyone has agreed and signed.</p>
+      <form id="start-form" novalidate>
+        <fieldset>
+          <legend>You</legend>
+          <div class="grid2">
+            <label>Full name<input id="s-name" required autocomplete="name"></label>
+            <label>Email<input id="s-email" type="email" required autocomplete="email"></label>
+          </div>
+          <label>Organisation (optional)<input id="s-org" autocomplete="organization"></label>
+        </fieldset>
+        <fieldset>
+          <legend>The other parties</legend>
+          <div id="s-resps"></div>
+          <button type="button" class="btn ghost small" id="s-add">Add another party</button>
+        </fieldset>
+        <fieldset>
+          <legend>The contract and the dispute</legend>
+          <div class="grid2">
+            <label>Contract name<input id="s-ctitle" placeholder="Supply agreement"></label>
+            <label>Date signed<input id="s-cdate" type="date"></label>
+            <label>Governing law<select id="s-juris"></select></label>
+            <label>Type of contract<select id="s-cat"></select></label>
+          </div>
+          <label>What went wrong<textarea id="s-summary" rows="5" required placeholder="What each side promised, what happened, and why you say the contract was breached."></textarea></label>
+          <div class="grid2">
+            <label>Outcome you want<input id="s-remedy" placeholder="Refund of the deposit"></label>
+            <label>Amount claimed, if any<input id="s-amount" inputmode="decimal" placeholder="12000"></label>
+          </div>
+        </fieldset>
+        <fieldset class="consent">
+          <legend>Privacy</legend>
+          <label class="check"><input type="checkbox" id="s-privacy"> I have read and accept the <a href="#privacy" target="_self">privacy policy</a>.</label>
+          <label class="check"><input type="checkbox" id="s-training"> I agree that material from this case may be used to train and improve Judgingly.</label>
+        </fieldset>
+        <p class="err" id="s-err" role="alert"></p>
+        <div class="row"><button class="btn seal" type="submit">Register and notify the other parties</button><button class="btn ghost" type="button" id="s-sample">Fill with sample details</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE ============ -->
+<section data-view="case" hidden>
+  <div id="case-root"></div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section data-view="privacy" hidden>
+  <div class="band">
+    <div class="wrap narrow">
+      <h1>Privacy policy</h1>
+      <div id="privacy-body"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap two">
+    <p><b>Judgingly</b> is a prototype of AI arbitration for contract disputes. It is not yet operating, does not give legal advice, and nothing on this site is a real decision.</p>
+    <p class="end"><a href="#privacy">Privacy</a> · <a href="#start">Register a dispute</a> · <a href="#case">My case</a></p>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
