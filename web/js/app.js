@@ -19,6 +19,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const cur = () => S.cases.find(c => c.id === S.current);
 const me = c => c.parties.find(p => p.id === S.actor[c.id]) || c.parties[0];
+const catLabel = k => CONFIG.categories.find(([x, l]) => x === k || l === k)?.[1] || k;
 const pname = (c, id) => c.parties.find(p => p.id === id)?.name || '';
 
 /* ---------- routing ---------- */
@@ -68,7 +69,7 @@ function renderResps() {
 }
 function fillStart() {
   $('s-juris').innerHTML = CONFIG.jurisdictions.map(j => `<option>${esc(j)}</option>`).join('');
-  $('s-cat').innerHTML = CONFIG.categories.map(j => `<option>${esc(j)}</option>`).join('');
+  $('s-cat').innerHTML = CONFIG.categories.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join('');
   const d = draft();
   for (const id of F) if (id in d.f) { const el = $(id); el.type === 'checkbox' ? (el.checked = d.f[id]) : (el.value = d.f[id]); }
   renderResps();
@@ -88,7 +89,7 @@ $('s-resps').addEventListener('click', e => {
 $('s-sample').addEventListener('click', () => {
   S.draft = { f: {
     's-name': 'Sam Okafor', 's-email': 'sam@riverbend.example', 's-org': 'Riverbend Joinery',
-    's-title': 'Unpaid balance for kitchen joinery', 's-ctitle': 'Kitchen fit-out subcontract', 's-cdate': '2026-06-02', 's-juris': 'Australia', 's-cat': 'Construction',
+    's-title': 'Unpaid balance for kitchen joinery', 's-ctitle': 'Kitchen fit-out subcontract', 's-cdate': '2026-06-02', 's-juris': 'Australia', 's-cat': 'construction',
     's-summary': 'Riverbend built and installed joinery for 14 apartments under the subcontract. Harbour Fitouts has paid 60% and is withholding the final $18,400, saying the benches were installed late. The delay was caused by Harbour changing the benchtop material on 3 August, which the contract allows for with a time extension.',
     's-remedy': 'Payment of the outstanding balance', 's-amount': '18400', 's-privacy': false, 's-training': false,
   }, resps: [{ name: 'Jordan Lee', email: 'jordan@harbourfitouts.example', org: 'Harbour Fitouts' }] };
@@ -143,7 +144,7 @@ function renderCase() {
 function head(c, m) {
   const label = c.stage === 'fee' && W.openInvoice(c).next === 'deciding' ? 'Fee for further evidence' : W.STAGE_LABEL[c.stage];
   return `<div class="case-head band"><div class="wrap">
-    <div class="meta"><span>Case ${esc(c.ref)}</span><span>${esc(c.jurisdiction)}</span><span>${esc(c.category)}</span>${c.round ? `<span>Appeal ${c.round} of ${CONFIG.maxAppeals}</span>` : ''}</div>
+    <div class="meta"><span>Case ${esc(c.ref)}</span><span>${esc(c.jurisdiction)}</span><span>${esc(catLabel(c.category))}</span>${c.round ? `<span>Appeal ${c.round} of ${CONFIG.maxAppeals}</span>` : ''}</div>
     <h1>${esc(c.parties[0].name)} v ${esc(c.parties.slice(1).map(p => p.name).join(', '))}</h1>
     <div class="meta"><span>${esc(c.title || c.contract.title)}</span><span>Now: <b style="color:#fff">${esc(label)}</b></span></div>
     <div class="as" role="group" aria-label="View the case as"><span>Viewing as</span>
@@ -160,7 +161,7 @@ function track(c) {
   const label = s => s === 'decided' ? 'Decision issued' : s === 'fee' ? 'Assessment and fee' : s === 'appeal' ? 'Appeal grounds and new evidence' : W.STAGE_LABEL[s];
   return `<h3>${c.round ? `Appeal ${c.round}` : 'Progress'}</h3><ol class="track">${list.map((s, k) =>
     `<li class="${k < i ? 'done' : k === i ? 'now' : ''}">${esc(label(s))}</li>`).join('')}
-    ${c.stage === 'declined' ? '<li class="now">Declined</li>' : ''}${c.stage === 'final' ? '<li class="done">Final</li>' : ''}</ol>
+    ${c.stage === 'declined' ? '<li class="now">Declined</li>' : ''}${c.stage === 'unsuitable' ? '<li class="now">Not suitable for arbitration</li>' : ''}${c.stage === 'final' ? '<li class="done">Final</li>' : ''}</ol>
     <p class="muted" style="font-size:14px">Waiting on: ${esc(W.waitingOn(c).map(p => p.name).join(', ') || 'no one')}</p>`;
 }
 
@@ -253,6 +254,9 @@ function action(c, m) {
         ${uploader('New documents or evidence for the appeal')}
         <button class="btn seal" data-act="submit-appeal" ${n ? '' : 'disabled'}>Submit appeal</button> <span class="muted" style="font-size:14px">${n ? `${n} new item${n > 1 ? 's' : ''} added` : 'Add at least one new item first'}</span>`);
     }
+    case 'unsuitable':
+      return P('This dispute cannot be decided by arbitration', `<div class="box">${esc(c.unsuitable.reason)}</div>
+        ${c.unsuitable.forum ? `<p>Suggested forum: <b>${esc(c.unsuitable.forum)}</b></p>` : ''}<p>No fee has been charged for this stage.</p>`);
     case 'final':
       return P('This case is closed', `<p>${W.appealsLeft(c) ? 'All parties accepted the decision.' : `All ${CONFIG.maxAppeals} appeals have been used.`} The latest decision below is final.</p>`);
   }
@@ -346,7 +350,7 @@ async function sample() {
   const c = W.createCase({
     claimant: { name: 'Sam Okafor', email: 'sam@riverbend.example', org: 'Riverbend Joinery' },
     respondents: [{ name: 'Jordan Lee', email: 'jordan@harbourfitouts.example', org: 'Harbour Fitouts' }],
-    title: 'Unpaid balance for kitchen joinery', contract: { title: 'Kitchen fit-out subcontract', date: '2026-06-02' }, jurisdiction: 'Australia', category: 'Construction',
+    title: 'Unpaid balance for kitchen joinery', contract: { title: 'Kitchen fit-out subcontract', date: '2026-06-02' }, jurisdiction: 'Australia', category: 'construction',
     claim: { summary: 'Riverbend built and installed joinery for 14 apartments. Harbour Fitouts has paid 60% and is withholding the final $18,400, saying the benches were installed late. Riverbend says the delay came from Harbour changing the benchtop material on 3 August.', remedy: 'Payment of the outstanding balance', amount: '18400' },
     consent: { privacy: true, training: true },
   }, svc);

@@ -18,5 +18,13 @@ export const CONFIG = {
   bytesPerPage: { pdf: 60000, doc: 25000, image: Infinity, other: 40000 },
   charsPerPage: 3000,
   jurisdictions: ['Australia', 'New Zealand', 'United States', 'Canada', 'European Union'],
-  categories: ['Unpaid money or debt', 'Goods or purchase', 'Services or trades', 'Construction', 'Tenancy or property', 'Neighbours', 'Employment or workplace', 'Business or partnership', 'Insurance', 'Family or personal (non-court)', 'Other'],
+  // [engine dispute_type_hint, label shown to people]
+  categories: [
+    ['contract', 'Contract or agreement'], ['debt', 'Unpaid money or debt'], ['consumer', 'Goods or services bought'],
+    ['construction', 'Building or construction'], ['tenancy', 'Tenancy'], ['property_or_neighbour', 'Property or neighbours'],
+    ['employment', 'Employment or workplace'], ['business_or_partnership', 'Business or partnership'],
+    ['professional_fees', 'Professional fees'], ['negligence_or_injury', 'Negligence or injury'],
+    ['intellectual_property', 'Intellectual property'], ['defamation', 'Defamation'],
+    ['family_property', 'Family property'], ['inheritance', 'Inheritance or estate'], ['other', 'Other'],
+  ],
 };

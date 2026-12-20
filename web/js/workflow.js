@@ -20,7 +20,7 @@ export const STAGES = ['invited', 'signing', 'documents', 'fee', 'evidence', 'de
 export const STAGE_LABEL = {
   invited: 'Other parties invited', declined: 'Declined', signing: 'Sign the agreement',
   documents: 'Upload documents', fee: 'Assessment and fee', evidence: 'Further evidence',
-  deciding: 'Decision being prepared', decided: 'Decision issued', appeal: 'Appeal lodged', final: 'Final',
+  deciding: 'Decision being prepared', unsuitable: 'Not suitable for arbitration', decided: 'Decision issued', appeal: 'Appeal lodged', final: 'Final',
 };
 
 const now = () => new Date().toISOString();
@@ -161,6 +161,7 @@ export async function markDocsDone(c, partyId, svc) {
 async function assessAndQuote(c, svc, next) {
   const a = await svc.analysis.assess(c);
   c.assessments.push({ ...a, round: c.round, at: now() });
+  if (a.notArbitrable) return unsuitable(c, svc, a.notArbitrable);
   log(c, 'Preliminary assessment complete: points agreed, points disputed and the scope are set.');
   issueInvoice(c, svc, next, 'Review of documents');
 }
@@ -216,12 +217,20 @@ async function decide(c, svc) {
   c.stage = 'deciding';
   log(c, 'All material received. Preparing the decision.');
   const d = await svc.analysis.decide(c, c.round);
+  if (d.notArbitrable) return unsuitable(c, svc, d.notArbitrable);
   c.decisions.push({ ...d, round: c.round, at: now() });
   c.stage = appealsLeft(c) > 0 ? 'decided' : 'final';
   log(c, c.round ? `Decision on appeal ${c.round} issued.` : 'Decision issued.');
   notifyAll(c, svc, `Decision issued for case ${c.ref}`, () => c.stage === 'final'
     ? 'The final decision has been issued. No appeals remain.'
     : `The decision has been issued with full reasons. You may appeal (${appealsLeft(c)} appeals remain).`);
+}
+
+// The engine found the dispute cannot be arbitrated: stop, charge nothing more.
+function unsuitable(c, svc, { reason, forum }) {
+  c.stage = 'unsuitable'; c.unsuitable = { reason, forum: forum || '' };
+  log(c, `This dispute cannot be arbitrated: ${reason}`);
+  notifyAll(c, svc, `Case ${c.ref} cannot be arbitrated`, () => `${reason}${forum ? ` Suggested forum: ${forum}.` : ''}`);
 }
 
 export const appealsLeft = c => CONFIG.maxAppeals - c.appeals.length;

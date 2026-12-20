@@ -88,3 +88,14 @@ assert.throws(() => W.createCase({ claimant: { name: 'A', email: 'a@x' }, respon
   assert.equal(c.stage, 'final');
 }
 console.log('workflow tests passed');
+
+// Engine says the dispute cannot be arbitrated: stop before any fee.
+{
+  const c = mk(), s2 = { ...svc, analysis: { ...svc.analysis, assess: async () => ({ agreed: [], disputed: [], scope: '', infoRequests: [], notArbitrable: { reason: 'Criminal matter', forum: 'Police' } }) } };
+  W.respond(c, c.parties[1].id, { accept: true, consent }, s2);
+  const h = await svc.sha256(c.agreement.text);
+  for (const p of c.parties) W.sign(c, p.id, { typedName: p.name, agreed: true, hash: h }, s2);
+  for (const p of c.parties) await W.markDocsDone(c, p.id, s2);
+  assert.equal(c.stage, 'unsuitable'); assert.equal(c.invoices.length, 0);
+}
+console.log('unsuitable test passed');
