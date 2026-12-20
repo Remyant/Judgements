@@ -1,0 +1,56 @@
+Dear Example Lawyers,
+
+Re: Recovery of unpaid invoices from a former customer
+
+Thank you for your work on this matter. I have reviewed your invoices and have some questions before I settle them. I would be grateful for a written response to each point below.
+
+1. A charge that may appear twice. Two entries on the same invoice have the same date, person, description and amount.
+   - 10 Feb 2026, Tom Lee, "Draft statement of claim", AUD 2,700.00
+   - 10 Feb 2026, Tom Lee, "Draft statement of claim", AUD 2,700.00
+2. An amount that does not equal time x rate. 0.4 h at 450.00 is 180.00, but the bill charges 280.00.
+   - 27 Feb 2026, Tom Lee, "Letter to defendant's solicitors re discovery", AUD 280.00
+3. A rate above the agreed rate. Jane Smith is billed at 700.00/h; the agreed rate is 650.00/h.
+   - 11 Feb 2026, Jane Smith, "Settle statement of claim", AUD 700.00
+4. A description I cannot follow. "Legal research" does not say what was done.
+   - 21 Feb 2026, Tom Lee, "Legal research", AUD 3,600.00
+5. A description I cannot follow. "Review file" does not say what was done.
+   - 06 Feb 2026, Jane Smith, "Review file", AUD 1,300.00
+6. A very long day. That is an unusually long day on one matter. Ask to see the time records for that day.
+   - 21 Feb 2026, Tom Lee, "Legal research", AUD 3,600.00
+   - 21 Feb 2026, Tom Lee, "Draft affidavit of client", AUD 2,700.00
+7. Time getting a lawyer up to speed. "Reading in to file following handover" looks like training or reading in, often because staff changed.
+   - 20 Feb 2026, Ned Brown, "Reading in to file following handover", AUD 900.00
+8. More than one lawyer at the same event. Jane Smith and Tom Lee both charged for attending what looks like the same meeting, call or hearing on 2026-02-03.
+   - 03 Feb 2026, Jane Smith, "Initial conference with client re debt claim", AUD 975.00
+   - 03 Feb 2026, Tom Lee, "Attend initial conference with client re debt claim", AUD 675.00
+9. Several tasks in one time entry. 4 tasks share one 4 h entry, so the time on each cannot be checked.
+   - 04 Feb 2026, Tom Lee, "Review contract and invoices; research limitation period; dr", AUD 1,800.00
+10. Time spent on your own invoice. "Prepare invoice and discuss account with accounts team"
+   - 13 Feb 2026, Jane Smith, "Prepare invoice and discuss account with accounts team", AUD 325.00
+11. A description I cannot follow. "Email to client" does not say what was done.
+   - 05 Feb 2026, Tom Lee, "Email to client", AUD 225.00
+12. Administrative work charged as legal work. "Photocopy and scan documents for file" is administrative work billed by a paralegal.
+   - 05 Feb 2026, Amy Wu, "Photocopy and scan documents for file", AUD 180.00
+13. Office costs charged as an expense. "Office sundries" looks like a general office cost rather than an out-of-pocket expense for this matter.
+   - 26 Feb 2026, expense, "Office sundries", AUD 150.00
+14. Time units. 17 of 18 time entries are multiples of 15 minutes, although the agreement uses 6-minute units.
+   - 03 Feb 2026, Jane Smith, "Initial conference with client re debt claim", AUD 975.00
+   - 03 Feb 2026, Tom Lee, "Attend initial conference with client re debt claim", AUD 675.00
+   - 04 Feb 2026, Tom Lee, "Review contract and invoices; research limitation period; dr", AUD 1,800.00
+   - 05 Feb 2026, Tom Lee, "Email to client", AUD 225.00
+   - 05 Feb 2026, Amy Wu, "Photocopy and scan documents for file", AUD 180.00
+   - 06 Feb 2026, Jane Smith, "Review file", AUD 1,300.00
+   - and 11 more entries
+15. The estimate. Billed 21,097.50 against an estimate of 15,000.00. Ask when the firm told you the estimate had changed and why.
+
+Please also provide:
+- an itemised account showing, for each entry, who did the work, the time taken and the rate, if not already provided;
+- the time records behind the entries listed above;
+- copies of any updated costs disclosure or revised estimate you gave me.
+
+Some items appear to be charged in error, totalling about AUD 3,355.00. Please confirm whether you will credit them.
+
+I understand I may be able to have the account reviewed under Legal Profession Uniform Law (NSW, Victoria and WA). I would prefer to resolve these questions with you directly, and I look forward to your reply.
+
+Yours sincerely,
+Sam Client
