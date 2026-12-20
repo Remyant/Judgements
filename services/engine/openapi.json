@@ -765,6 +765,17 @@
             ],
             "title": "Jurisdiction Hint"
           },
+          "dispute_type_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dispute Type Hint"
+          },
           "parties": {
             "items": {
               "$ref": "#/components/schemas/Party"
@@ -910,6 +921,17 @@
             ],
             "title": "Jurisdiction Hint"
           },
+          "dispute_type_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dispute Type Hint"
+          },
           "max_appeals": {
             "type": "integer",
             "title": "Max Appeals",
@@ -937,6 +959,39 @@
           "appeal"
         ],
         "title": "CaseStage"
+      },
+      "CauseOfAction": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "e.g. breach of contract, negligence, nuisance, unjust enrichment, statutory claim"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "contract",
+              "tort",
+              "statute",
+              "equity_or_restitution",
+              "property",
+              "other"
+            ],
+            "title": "Basis"
+          },
+          "pleaded_by": {
+            "type": "string",
+            "title": "Pleaded By",
+            "description": "party_id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "basis",
+          "pleaded_by"
+        ],
+        "title": "CauseOfAction"
       },
       "Decision": {
         "properties": {
@@ -1525,6 +1580,63 @@
             "type": "string",
             "title": "Dispute Summary"
           },
+          "dispute_type": {
+            "type": "string",
+            "enum": [
+              "contract",
+              "debt",
+              "consumer",
+              "negligence_or_injury",
+              "property_or_neighbour",
+              "tenancy",
+              "employment",
+              "business_or_partnership",
+              "construction",
+              "professional_fees",
+              "intellectual_property",
+              "defamation",
+              "family_property",
+              "inheritance",
+              "other"
+            ],
+            "title": "Dispute Type"
+          },
+          "secondary_types": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "contract",
+                "debt",
+                "consumer",
+                "negligence_or_injury",
+                "property_or_neighbour",
+                "tenancy",
+                "employment",
+                "business_or_partnership",
+                "construction",
+                "professional_fees",
+                "intellectual_property",
+                "defamation",
+                "family_property",
+                "inheritance",
+                "other"
+              ]
+            },
+            "type": "array",
+            "title": "Secondary Types"
+          },
+          "causes_of_action": {
+            "items": {
+              "$ref": "#/components/schemas/CauseOfAction"
+            },
+            "type": "array",
+            "title": "Causes Of Action"
+          },
+          "has_underlying_contract": {
+            "type": "boolean",
+            "title": "Has Underlying Contract",
+            "description": "Is there a contract between the parties that the dispute is about"
+          },
           "governing_law": {
             "type": "string",
             "title": "Governing Law"
@@ -1532,7 +1644,7 @@
           "governing_law_basis": {
             "type": "string",
             "title": "Governing Law Basis",
-            "description": "Why this law applies, e.g. a choice-of-law clause"
+            "description": "Why this law applies: choice-of-law clause, place of the harm, location of property, place of work, parties' residence, or the law the submission agreement chose"
           },
           "facts": {
             "items": {
@@ -1559,6 +1671,10 @@
         "type": "object",
         "required": [
           "dispute_summary",
+          "dispute_type",
+          "secondary_types",
+          "causes_of_action",
+          "has_underlying_contract",
           "governing_law",
           "governing_law_basis",
           "facts",
@@ -1702,7 +1818,12 @@
               "type": "string"
             },
             "type": "array",
-            "title": "Arbitrability Concerns"
+            "title": "Arbitrability Concerns",
+            "description": "Limits on arbitrating this type of dispute in this jurisdiction, e.g. consumer or employment protections, family law, tenancy tribunals"
+          },
+          "suggested_forum_if_not_arbitrable": {
+            "type": "string",
+            "title": "Suggested Forum If Not Arbitrable"
           },
           "info_requests": {
             "items": {
@@ -1729,6 +1850,7 @@
           "out_of_scope",
           "arbitrable",
           "arbitrability_concerns",
+          "suggested_forum_if_not_arbitrable",
           "info_requests",
           "ready_to_decide",
           "research_queries"

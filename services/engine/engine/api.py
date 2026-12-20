@@ -67,6 +67,7 @@ class CaseIn(BaseModel):
     claim: str
     agreement_text: str | None = None
     jurisdiction_hint: str | None = None
+    dispute_type_hint: str | None = None
     max_appeals: int = 10
 
 
@@ -105,7 +106,7 @@ def create_case(body: CaseIn) -> Case:
     if not any(p.role == "claimant" for p in body.parties) or not any(p.role == "respondent" for p in body.parties):
         raise HTTPException(422, "Need at least one claimant and one respondent")
     case = Case(title=body.title, claim=body.claim, agreement_text=body.agreement_text,
-                jurisdiction_hint=body.jurisdiction_hint, max_appeals=body.max_appeals,
+                jurisdiction_hint=body.jurisdiction_hint, dispute_type_hint=body.dispute_type_hint, max_appeals=body.max_appeals,
                 parties=[Party(**p.model_dump()) for p in body.parties])
     STORE.cases[case.id] = case
     return case
@@ -170,6 +171,10 @@ def decide(case_id: str, force: bool = False, llm: LLM = Depends(get_llm),
     waiting = [p.id for p in case.parties if p.id not in case.final_call_closed_by]
     if waiting and not force:
         raise HTTPException(409, f"Waiting for final call from: {', '.join(waiting)}")
+    if case.scope and not case.scope.arbitrable and not force:
+        raise HTTPException(409, "Dispute is not arbitrable: " + "; ".join(case.scope.arbitrability_concerns)
+                            + (f" Suggested forum: {case.scope.suggested_forum_if_not_arbitrable}"
+                               if case.scope.suggested_forum_if_not_arbitrable else ""))
     if case.scope and not case.scope.ready_to_decide and not force:
         raise HTTPException(409, "Required information is still outstanding; re-run scope after it arrives")
     return pipeline.decide(case, llm, researcher)

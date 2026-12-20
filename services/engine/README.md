@@ -1,13 +1,15 @@
 # Judgingly engine
 
-The legal research and decision service behind Judgingly. The website calls it
+The legal research and decision service behind Judgingly, for disputes of any kind
+(contract, debt, consumer, negligence, property and neighbour, business, and more).
+The website calls it
 over HTTP; it never talks to parties directly. It covers:
 
 | Plan item | Endpoint | What it does |
 |---|---|---|
 | 2. Connect databases | `GET /v1/sources` | Lists the legal database connectors, whether each is configured, and its terms |
-| 10. Agreements and disagreements | `POST /v1/cases/{id}/analyse` | Issue map: agreed, disputed and unaddressed facts, the issues as questions, each side's position, governing law |
-| 11. Scope and missing information | `POST /v1/cases/{id}/scope` | What is in and out of scope, whether it is arbitrable, what each party still needs to provide, research queries |
+| 10. Agreements and disagreements | `POST /v1/cases/{id}/analyse` | Dispute type and causes of action, governing law (chosen to suit the type), agreed, disputed and unaddressed facts, the issues as questions, each side's position |
+| 11. Scope and missing information | `POST /v1/cases/{id}/scope` | What is in and out of scope, whether this type of dispute can be arbitrated under that law (and where to go if not), what each party still needs to provide, research queries |
 | 12. Compute and fee | `POST /v1/cases/{id}/estimate` | Token count of the case file, cost per stage, fee = cost x 3, split per party, per-appeal fee |
 | 13-14. Final call | `POST /v1/cases/{id}/final-call/{party_id}` | Each party confirms it has nothing more to add |
 | 15. Decision | `POST /v1/cases/{id}/decide` | Researches the law, then writes summary, orders and detailed reasons per issue |

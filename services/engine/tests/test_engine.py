@@ -173,3 +173,22 @@ def test_sources_endpoint(client):
     c, _ = client
     body = c.get("/v1/sources").json()
     assert "AustLII" in body["licence_only"]
+
+
+def test_non_contract_dispute_and_non_arbitrable(client):
+    c, llm = client
+    llm.arbitrable = False
+    case = c.post("/v1/cases", json={"title": "Bond and repairs", "claim": "Landlord kept my bond.",
+                                     "dispute_type_hint": "tenancy",
+                                     "parties": [{"name": "Tenant", "role": "claimant"}, {"name": "Landlord", "role": "respondent"}]}).json()
+    cid = case["id"]
+    for p in case["parties"]:
+        c.post(f"/v1/cases/{cid}/documents", json={"party_id": p["id"], "title": "s", "text": "statement"})
+        c.post(f"/v1/cases/{cid}/final-call/{p['id']}")
+    im = c.post(f"/v1/cases/{cid}/analyse").json()
+    assert "dispute_type" in im and "causes_of_action" in im
+    assert "Dispute type given at registration: tenancy" in llm.calls[0]["content"][0]["text"]
+    assert "Do not force a non-contract" in llm.calls[0]["content"][-1]["text"]
+    c.post(f"/v1/cases/{cid}/scope")
+    r = c.post(f"/v1/cases/{cid}/decide")
+    assert r.status_code == 409 and "NSW Civil and Administrative Tribunal" in r.json()["detail"]

@@ -87,10 +87,26 @@ class Issue(BaseModel):
     evidence: list[EvidenceRef] = Field(default_factory=list)
 
 
+DisputeType = Literal[
+    "contract", "debt", "consumer", "negligence_or_injury", "property_or_neighbour", "tenancy",
+    "employment", "business_or_partnership", "construction", "professional_fees", "intellectual_property",
+    "defamation", "family_property", "inheritance", "other"]
+
+
+class CauseOfAction(BaseModel):
+    name: str = Field(description="e.g. breach of contract, negligence, nuisance, unjust enrichment, statutory claim")
+    basis: Literal["contract", "tort", "statute", "equity_or_restitution", "property", "other"]
+    pleaded_by: str = Field(description="party_id")
+
+
 class IssueMap(BaseModel):
     dispute_summary: str
+    dispute_type: DisputeType
+    secondary_types: list[DisputeType]
+    causes_of_action: list[CauseOfAction]
+    has_underlying_contract: bool = Field(description="Is there a contract between the parties that the dispute is about")
     governing_law: Jurisdiction
-    governing_law_basis: str = Field(description="Why this law applies, e.g. a choice-of-law clause")
+    governing_law_basis: str = Field(description="Why this law applies: choice-of-law clause, place of the harm, location of property, place of work, parties' residence, or the law the submission agreement chose")
     facts: list[FactPoint]
     issues: list[Issue]
     remedies_sought: list[str]
@@ -121,7 +137,8 @@ class ScopeAssessment(BaseModel):
     in_scope: list[str] = Field(description="Issues and claims the arbitration will decide")
     out_of_scope: list[OutOfScope]
     arbitrable: bool
-    arbitrability_concerns: list[str]
+    arbitrability_concerns: list[str] = Field(description="Limits on arbitrating this type of dispute in this jurisdiction, e.g. consumer or employment protections, family law, tenancy tribunals")
+    suggested_forum_if_not_arbitrable: str
     info_requests: list[InfoRequest]
     ready_to_decide: bool
     research_queries: list[ResearchQuery]
@@ -200,6 +217,7 @@ class Case(BaseModel):
     id: str = Field(default_factory=lambda: _id("case"))
     title: str
     jurisdiction_hint: Jurisdiction | None = None
+    dispute_type_hint: str | None = None
     parties: list[Party]
     claim: str = Field(description="The claimant's description of the dispute when registering it")
     agreement_text: str | None = Field(default=None, description="The signed arbitration agreement")
