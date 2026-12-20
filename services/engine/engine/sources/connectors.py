@@ -72,7 +72,7 @@ class ECFR(LegalSource):
             cite = f"{h.get('title')} CFR {h.get('section') or h.get('part')}"
             out.append(Authority(
                 id="", source=self.info.name, jurisdiction="US", kind="regulation",
-                title=(r.get("headings") or {}).get("section") or cite, citation=cite,
+                title=_clean((r.get("headings") or {}).get("section")) or cite, citation=cite,
                 url=f"https://www.ecfr.gov/current/title-{h.get('title')}/section-{h.get('section')}",
                 date=r.get("starts_on"), excerpt=_clean(r.get("full_text_excerpt"))))
         return out
@@ -139,16 +139,28 @@ class AUFederalRegister(LegalSource):
     )
     BASE = "https://api.prod.legislation.gov.au/v1/titles/search"
 
-    def search(self, query, jurisdiction, limit=5):
-        q = query.replace("'", " ").replace('"', " ")
-        criteria = f"and(text(\"{q}\",nameAndText,contains),status(InForce))"
+    def _query(self, criteria: str, top: int) -> list[dict]:
         url = f"{self.BASE}(criteria='{urllib.parse.quote(criteria)}')"
-        data = self._get_json(url, {"$select": "id,name,collection", "$top": limit})
+        return self._get_json(url, {"$select": "id,name,collection", "$top": top}).get("value", [])
+
+    def search(self, query, jurisdiction, limit=5):
+        q = query.replace("'", " ").replace('"', " ").strip()
+        rows = (self._query(f'and(text("{q}",name,contains),collection(Act),status(InForce))', 50)
+                + self._query(f'and(text("{q}",nameAndText,contains),status(InForce))', limit * 3))
+        seen, out = set(), []
+        for r in rows:
+            name = r.get("name", "")
+            if r.get("id") in seen or re.search(r"\b(Amendment|Repeal|Extension|Appointment)\b", name):
+                continue
+            seen.add(r.get("id"))
+            # Shortest titles first: principal Acts beat instruments made under them.
+            out.append(r)
+        out.sort(key=lambda r: (r.get("collection") != "Act", len(r.get("name", ""))))
         return [Authority(id="", source=self.info.name, jurisdiction="AU",
                           kind="statute" if r.get("collection") in ("Act", "Constitution") else "regulation",
                           title=r.get("name", ""), citation=r.get("id"),
                           url=f"https://www.legislation.gov.au/{r.get('id')}/latest/text")
-                for r in data.get("value", [])[:limit]]
+                for r in out[:limit]]
 
 
 # ------------------------------------------------------- New Zealand ----
@@ -193,26 +205,30 @@ class EURLexCellar(LegalSource):
 
     QUERY = """PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
 SELECT DISTINCT ?celex ?title ?date WHERE {
-  ?work cdm:resource_legal_id_celex ?celex .
+  ?work cdm:resource_legal_id_celex ?celex ;
+        cdm:work_has_resource-type <http://publications.europa.eu/resource/authority/resource-type/%(rtype)s> .
   OPTIONAL { ?work cdm:work_date_document ?date }
   ?expr cdm:expression_belongs_to_work ?work ;
         cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> ;
         cdm:expression_title ?title .
-  FILTER(STRSTARTS(STR(?celex), "%(sector)s"))
   %(filters)s
-} ORDER BY DESC(?date) LIMIT %(limit)d"""
+} LIMIT %(limit)d"""
+    TYPES = (("REG", "regulation"), ("DIR", "statute"), ("JUDG", "case"))
 
     def search(self, query, jurisdiction, limit=5):
-        words = [w for w in re.findall(r"[A-Za-z]{4,}", query.lower())][:4]
+        words = [w for w in re.findall(r"[A-Za-z]{4,}", query.lower())][:3]
+        if not words:
+            return []
         filters = "\n  ".join(f'FILTER(CONTAINS(LCASE(STR(?title)), "{w}"))' for w in words)
         out = []
-        for sector, kind in (("3", "statute"), ("6", "case")):
-            q = self.QUERY % {"sector": sector, "filters": filters, "limit": limit}
-            data = self._get_json(self.BASE, {"query": q, "format": "application/sparql-results+json"})
+        for rtype, kind in self.TYPES:
+            q = self.QUERY % {"rtype": rtype, "filters": filters, "limit": limit}
+            data = self._get_json(self.BASE, {"query": q, "format": "application/sparql-results+json"},
+                                  headers={"Accept": "application/sparql-results+json"}, timeout=60)
             for b in data.get("results", {}).get("bindings", []):
                 celex = b["celex"]["value"]
                 out.append(Authority(id="", source=self.info.name, jurisdiction="EU", kind=kind,
-                                     title=_clean(b["title"]["value"], 300), citation=f"CELEX:{celex}",
+                                     title=_clean(b["title"]["value"].replace("#", " — "), 300), citation=f"CELEX:{celex}",
                                      url=f"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{celex}",
                                      date=b.get("date", {}).get("value")))
         return out

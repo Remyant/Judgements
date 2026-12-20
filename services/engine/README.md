@@ -56,10 +56,10 @@ Not connectable without a licence: AustLII (AU case law) and NZLII (NZ case law)
 automated agents; CanLII decision text; Westlaw/Lexis headnotes and citators. US state
 statutes and Canadian provincial statutes have no single free API yet.
 
-Connector status: request and response formats follow each provider's docs, and are
-covered by offline parsing tests, but none has been called live yet. The Australian
-search criteria syntax (`text("...",nameAndText,contains)`) and the govinfo body are the
-least certain and should be checked on the first live call.
+Connector status (20 Dec 2026): eCFR, the Federal Register of Legislation and EUR-Lex
+were tested live and return relevant results (`python smoke_sources.py`). CourtListener,
+govinfo, CanLII and legislation.govt.nz need keys and are covered only by offline
+parsing tests so far.
 
 ## Not done yet
 
