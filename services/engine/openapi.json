@@ -1,0 +1,1808 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Judgingly engine",
+    "description": "Legal research and decision engine: analysis, scope, estimate, decision, appeal.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/sources": {
+      "get": {
+        "summary": "Sources",
+        "description": "Which legal databases are configured, and what their terms allow.",
+        "operationId": "sources_v1_sources_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cases": {
+      "post": {
+        "summary": "Create Case",
+        "operationId": "create_case_v1_cases_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Case"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}": {
+      "get": {
+        "summary": "Get Case",
+        "operationId": "get_case_v1_cases__case_id__get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Case"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/documents": {
+      "post": {
+        "summary": "Add Document",
+        "operationId": "add_document_v1_cases__case_id__documents_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/analyse": {
+      "post": {
+        "summary": "Analyse",
+        "operationId": "analyse_v1_cases__case_id__analyse_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/scope": {
+      "post": {
+        "summary": "Scope",
+        "operationId": "scope_v1_cases__case_id__scope_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/estimate": {
+      "post": {
+        "summary": "Estimate",
+        "operationId": "estimate_v1_cases__case_id__estimate_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EstimateIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/final-call/{party_id}": {
+      "post": {
+        "summary": "Close Final Call",
+        "description": "Item 13/14: a party confirms it has nothing more to provide.",
+        "operationId": "close_final_call_v1_cases__case_id__final_call__party_id__post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "party_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Party Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/decide": {
+      "post": {
+        "summary": "Decide",
+        "operationId": "decide_v1_cases__case_id__decide_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "force",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Force"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/appeal": {
+      "post": {
+        "summary": "Appeal",
+        "description": "Opens appeal round n. Upload new documents, close the final call, then POST /appeal/decide.",
+        "operationId": "appeal_v1_cases__case_id__appeal_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppealIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/appeal/decide": {
+      "post": {
+        "summary": "Appeal Decide",
+        "operationId": "appeal_decide_v1_cases__case_id__appeal_decide_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "force",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Force"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AppealIn": {
+        "properties": {
+          "party_id": {
+            "type": "string",
+            "title": "Party Id"
+          },
+          "grounds": {
+            "type": "string",
+            "title": "Grounds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "party_id",
+          "grounds"
+        ],
+        "title": "AppealIn"
+      },
+      "Authority": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "case",
+              "statute",
+              "regulation",
+              "treaty",
+              "other"
+            ],
+            "title": "Kind"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "citation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "court": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court"
+          },
+          "excerpt": {
+            "type": "string",
+            "title": "Excerpt",
+            "default": ""
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Retrieved At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "jurisdiction",
+          "kind",
+          "title"
+        ],
+        "title": "Authority",
+        "description": "A legal source returned by a connector."
+      },
+      "Case": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "jurisdiction_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jurisdiction Hint"
+          },
+          "parties": {
+            "items": {
+              "$ref": "#/components/schemas/Party"
+            },
+            "type": "array",
+            "title": "Parties"
+          },
+          "claim": {
+            "type": "string",
+            "title": "Claim",
+            "description": "The claimant's description of the dispute when registering it"
+          },
+          "agreement_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agreement Text",
+            "description": "The signed arbitration agreement"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/CaseStage",
+            "default": "registered"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/Document"
+            },
+            "type": "array",
+            "title": "Documents"
+          },
+          "issue_map": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IssueMap"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScopeAssessment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/Decision"
+            },
+            "type": "array",
+            "title": "Decisions"
+          },
+          "appeals_used": {
+            "type": "integer",
+            "title": "Appeals Used",
+            "default": 0
+          },
+          "max_appeals": {
+            "type": "integer",
+            "title": "Max Appeals",
+            "default": 10
+          },
+          "appeal_grounds": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Appeal Grounds"
+          },
+          "final_call_closed_by": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Final Call Closed By",
+            "description": "party_ids that have nothing more to file"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "parties",
+          "claim"
+        ],
+        "title": "Case"
+      },
+      "CaseIn": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "parties": {
+            "items": {
+              "$ref": "#/components/schemas/PartyIn"
+            },
+            "type": "array",
+            "title": "Parties"
+          },
+          "claim": {
+            "type": "string",
+            "title": "Claim"
+          },
+          "agreement_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agreement Text"
+          },
+          "jurisdiction_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jurisdiction Hint"
+          },
+          "max_appeals": {
+            "type": "integer",
+            "title": "Max Appeals",
+            "default": 10
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "parties",
+          "claim"
+        ],
+        "title": "CaseIn"
+      },
+      "CaseStage": {
+        "type": "string",
+        "enum": [
+          "registered",
+          "evidence",
+          "analysed",
+          "scoped",
+          "quoted",
+          "final_call",
+          "decided",
+          "appeal"
+        ],
+        "title": "CaseStage"
+      },
+      "Decision": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "case_id": {
+            "type": "string",
+            "title": "Case Id"
+          },
+          "round": {
+            "type": "integer",
+            "title": "Round"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "Plain-language summary at the top"
+          },
+          "orders": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Orders",
+            "description": "The decision: what each party must do or receive"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/IssueFinding"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "costs_and_fees": {
+            "type": "string",
+            "title": "Costs And Fees"
+          },
+          "authorities": {
+            "items": {
+              "$ref": "#/components/schemas/Authority"
+            },
+            "type": "array",
+            "title": "Authorities"
+          },
+          "unverified_citations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unverified Citations",
+            "description": "Authorities cited by the model that the research step did not return"
+          },
+          "review_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Review Flags"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "round",
+          "summary",
+          "orders",
+          "reasons",
+          "costs_and_fees",
+          "authorities",
+          "model"
+        ],
+        "title": "Decision"
+      },
+      "Document": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "party_id": {
+            "type": "string",
+            "title": "Party Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "contract",
+              "correspondence",
+              "invoice",
+              "statement",
+              "evidence",
+              "submission",
+              "other"
+            ],
+            "title": "Kind",
+            "default": "other"
+          },
+          "media_type": {
+            "type": "string",
+            "enum": [
+              "text/plain",
+              "application/pdf"
+            ],
+            "title": "Media Type",
+            "default": "text/plain"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "pdf_base64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pdf Base64"
+          },
+          "pages": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pages"
+          },
+          "round": {
+            "type": "integer",
+            "title": "Round",
+            "default": 0
+          },
+          "uploaded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Uploaded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "party_id",
+          "title"
+        ],
+        "title": "Document"
+      },
+      "DocumentIn": {
+        "properties": {
+          "party_id": {
+            "type": "string",
+            "title": "Party Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "contract",
+              "correspondence",
+              "invoice",
+              "statement",
+              "evidence",
+              "submission",
+              "other"
+            ],
+            "title": "Kind",
+            "default": "other"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "pdf_base64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pdf Base64"
+          },
+          "pages": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "party_id",
+          "title"
+        ],
+        "title": "DocumentIn"
+      },
+      "Estimate": {
+        "properties": {
+          "documents": {
+            "type": "integer",
+            "title": "Documents"
+          },
+          "pdf_pages": {
+            "type": "integer",
+            "title": "Pdf Pages"
+          },
+          "document_tokens": {
+            "type": "integer",
+            "title": "Document Tokens"
+          },
+          "token_count_method": {
+            "type": "string",
+            "enum": [
+              "api",
+              "heuristic"
+            ],
+            "title": "Token Count Method"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/StageEstimate"
+            },
+            "type": "array",
+            "title": "Stages"
+          },
+          "research_calls": {
+            "type": "integer",
+            "title": "Research Calls"
+          },
+          "compute_cost_usd": {
+            "type": "number",
+            "title": "Compute Cost Usd"
+          },
+          "margin_multiplier": {
+            "type": "number",
+            "title": "Margin Multiplier"
+          },
+          "fee_usd": {
+            "type": "number",
+            "title": "Fee Usd"
+          },
+          "split": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Split",
+            "description": "party_id -> share of fee"
+          },
+          "per_appeal_fee_usd": {
+            "type": "number",
+            "title": "Per Appeal Fee Usd"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "documents",
+          "pdf_pages",
+          "document_tokens",
+          "token_count_method",
+          "stages",
+          "research_calls",
+          "compute_cost_usd",
+          "margin_multiplier",
+          "fee_usd",
+          "split",
+          "per_appeal_fee_usd",
+          "notes"
+        ],
+        "title": "Estimate"
+      },
+      "EstimateIn": {
+        "properties": {
+          "split": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Split"
+          },
+          "count_tokens_with_api": {
+            "type": "boolean",
+            "title": "Count Tokens With Api",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "EstimateIn"
+      },
+      "EvidenceRef": {
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "locator": {
+            "type": "string",
+            "title": "Locator",
+            "description": "Page, clause, paragraph or quoted phrase"
+          }
+        },
+        "type": "object",
+        "required": [
+          "document_id",
+          "locator"
+        ],
+        "title": "EvidenceRef"
+      },
+      "FactPoint": {
+        "properties": {
+          "statement": {
+            "type": "string",
+            "title": "Statement"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "agreed",
+              "disputed",
+              "unaddressed"
+            ],
+            "title": "Status"
+          },
+          "positions": {
+            "items": {
+              "$ref": "#/components/schemas/PartyPosition"
+            },
+            "type": "array",
+            "title": "Positions"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "type": "array",
+            "title": "Evidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "statement",
+          "status"
+        ],
+        "title": "FactPoint"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InfoRequest": {
+        "properties": {
+          "addressed_to": {
+            "type": "string",
+            "title": "Addressed To",
+            "description": "party_id, or 'all'"
+          },
+          "request": {
+            "type": "string",
+            "title": "Request"
+          },
+          "why_needed": {
+            "type": "string",
+            "title": "Why Needed"
+          },
+          "issue_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Issue Ids"
+          },
+          "required": {
+            "type": "boolean",
+            "title": "Required",
+            "description": "True if the issue cannot fairly be decided without it"
+          }
+        },
+        "type": "object",
+        "required": [
+          "addressed_to",
+          "request",
+          "why_needed",
+          "issue_ids",
+          "required"
+        ],
+        "title": "InfoRequest"
+      },
+      "Issue": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question",
+            "description": "The question the arbitrator must answer"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "law",
+              "mixed",
+              "remedy"
+            ],
+            "title": "Kind"
+          },
+          "claimant_position": {
+            "type": "string",
+            "title": "Claimant Position"
+          },
+          "respondent_position": {
+            "type": "string",
+            "title": "Respondent Position"
+          },
+          "agreed_facts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Agreed Facts"
+          },
+          "disputed_facts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Disputed Facts"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "type": "array",
+            "title": "Evidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "question",
+          "kind",
+          "claimant_position",
+          "respondent_position"
+        ],
+        "title": "Issue"
+      },
+      "IssueFinding": {
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "title": "Issue Id"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "findings_of_fact": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Findings Of Fact"
+          },
+          "applicable_law": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Applicable Law"
+          },
+          "authority_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Authority Ids"
+          },
+          "analysis": {
+            "type": "string",
+            "title": "Analysis"
+          },
+          "conclusion": {
+            "type": "string",
+            "title": "Conclusion"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "issue_id",
+          "question",
+          "findings_of_fact",
+          "applicable_law",
+          "authority_ids",
+          "analysis",
+          "conclusion",
+          "evidence",
+          "confidence"
+        ],
+        "title": "IssueFinding"
+      },
+      "IssueMap": {
+        "properties": {
+          "dispute_summary": {
+            "type": "string",
+            "title": "Dispute Summary"
+          },
+          "governing_law": {
+            "type": "string",
+            "title": "Governing Law"
+          },
+          "governing_law_basis": {
+            "type": "string",
+            "title": "Governing Law Basis",
+            "description": "Why this law applies, e.g. a choice-of-law clause"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/FactPoint"
+            },
+            "type": "array",
+            "title": "Facts"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/Issue"
+            },
+            "type": "array",
+            "title": "Issues"
+          },
+          "remedies_sought": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Remedies Sought"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dispute_summary",
+          "governing_law",
+          "governing_law_basis",
+          "facts",
+          "issues",
+          "remedies_sought"
+        ],
+        "title": "IssueMap"
+      },
+      "OutOfScope": {
+        "properties": {
+          "item": {
+            "type": "string",
+            "title": "Item"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item",
+          "reason"
+        ],
+        "title": "OutOfScope"
+      },
+      "Party": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "claimant",
+              "respondent",
+              "other"
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "role"
+        ],
+        "title": "Party"
+      },
+      "PartyIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "claimant",
+              "respondent",
+              "other"
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "role"
+        ],
+        "title": "PartyIn"
+      },
+      "PartyPosition": {
+        "properties": {
+          "party_id": {
+            "type": "string",
+            "title": "Party Id"
+          },
+          "position": {
+            "type": "string",
+            "title": "Position"
+          }
+        },
+        "type": "object",
+        "required": [
+          "party_id",
+          "position"
+        ],
+        "title": "PartyPosition"
+      },
+      "ResearchQuery": {
+        "properties": {
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          }
+        },
+        "type": "object",
+        "required": [
+          "jurisdiction",
+          "query",
+          "purpose"
+        ],
+        "title": "ResearchQuery"
+      },
+      "ScopeAssessment": {
+        "properties": {
+          "in_scope": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "In Scope",
+            "description": "Issues and claims the arbitration will decide"
+          },
+          "out_of_scope": {
+            "items": {
+              "$ref": "#/components/schemas/OutOfScope"
+            },
+            "type": "array",
+            "title": "Out Of Scope"
+          },
+          "arbitrable": {
+            "type": "boolean",
+            "title": "Arbitrable"
+          },
+          "arbitrability_concerns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Arbitrability Concerns"
+          },
+          "info_requests": {
+            "items": {
+              "$ref": "#/components/schemas/InfoRequest"
+            },
+            "type": "array",
+            "title": "Info Requests"
+          },
+          "ready_to_decide": {
+            "type": "boolean",
+            "title": "Ready To Decide"
+          },
+          "research_queries": {
+            "items": {
+              "$ref": "#/components/schemas/ResearchQuery"
+            },
+            "type": "array",
+            "title": "Research Queries"
+          }
+        },
+        "type": "object",
+        "required": [
+          "in_scope",
+          "out_of_scope",
+          "arbitrable",
+          "arbitrability_concerns",
+          "info_requests",
+          "ready_to_decide",
+          "research_queries"
+        ],
+        "title": "ScopeAssessment"
+      },
+      "StageEstimate": {
+        "properties": {
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "input_tokens": {
+            "type": "integer",
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "type": "integer",
+            "title": "Output Tokens"
+          },
+          "cost_usd": {
+            "type": "number",
+            "title": "Cost Usd"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stage",
+          "input_tokens",
+          "output_tokens",
+          "cost_usd"
+        ],
+        "title": "StageEstimate"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
