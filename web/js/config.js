@@ -18,5 +18,5 @@ export const CONFIG = {
   bytesPerPage: { pdf: 60000, doc: 25000, image: Infinity, other: 40000 },
   charsPerPage: 3000,
   jurisdictions: ['Australia', 'New Zealand', 'United States', 'Canada', 'European Union'],
-  categories: ['Supply of goods', 'Services', 'Construction', 'Lease or property', 'Employment', 'Software or IT', 'Loan or finance', 'Other contract'],
+  categories: ['Unpaid money or debt', 'Goods or purchase', 'Services or trades', 'Construction', 'Tenancy or property', 'Neighbours', 'Employment or workplace', 'Business or partnership', 'Insurance', 'Family or personal (non-court)', 'Other'],
 };

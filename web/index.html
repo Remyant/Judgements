@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Judgingly</title>
-<meta name="claude:search" content="Prototype website for Judgingly, an online arbitration service for contract disputes. Visitors read how the process works and estimate the fee, then register a dispute, invite the other party, accept the privacy policy, e-sign an arbitration agreement, upload documents, pay a compute-based fee, give further evidence, receive a reasoned decision and appeal up to ten times. Deep teal hero with a drawn balance scale, white pages and a case workspace with a stage tracker. Similar to online dispute resolution or e-arbitration portals.">
+<meta name="claude:search" content="Prototype website for Judgingly, an online dispute resolution service for all kinds of disputes, with a section for checking lawyers' bills. Visitors read how the process works and estimate the fee, then register a dispute, invite the other party, accept the privacy policy, e-sign an arbitration agreement, upload documents, pay a compute-based fee, give further evidence, receive a reasoned decision and appeal up to ten times. Deep teal hero with a drawn balance scale, white pages and a case workspace with a stage tracker. Similar to online dispute resolution or e-arbitration portals.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
@@ -19,6 +19,7 @@
     <nav class="links">
       <button class="link" data-go="how">How it works</button>
       <button class="link" data-go="fees">Fees</button>
+      <button class="link" data-go="bills">Lawyer bills</button>
       <a class="link" href="#privacy">Privacy</a>
       <a class="link" href="#case">My case</a>
       <a class="btn small" href="#start">Register a dispute</a>
@@ -32,8 +33,8 @@
   <div class="hero band">
     <div class="wrap hero-grid">
       <div>
-        <h1>Settle a contract dispute fairly, cheaply and quickly</h1>
-        <p class="lede">Judgingly is arbitration you agree to online. Both sides upload their documents, pay only for the computing it takes to review them, and receive a written decision with every reason set out. Disagree with it? Appeal, up to ten times.</p>
+        <h1>Settle a dispute fairly, cheaply and quickly</h1>
+        <p class="lede">Judgingly is arbitration you agree to online, for any dispute: an unpaid invoice, a faulty purchase, a tenancy, a neighbour, a business deal gone wrong. Both sides upload their documents, pay only for the computing it takes to review them, and receive a written decision with every reason set out. Disagree with it? Appeal, up to ten times.</p>
         <div class="row">
           <a class="btn seal" href="#start">Register a dispute</a>
           <button class="btn ghost" data-go="how">See how it works</button>
@@ -96,10 +97,10 @@
       <h2>How it works</h2>
       <p class="sub">One party starts the case. Nothing proceeds until every party has agreed and signed.</p>
       <ol class="steps">
-        <li><b>Register the dispute</b><span>Describe what went wrong under the contract and who the other parties are.</span></li>
+        <li><b>Register the dispute</b><span>Describe what the dispute is about, what you want, and who the other parties are.</span></li>
         <li><b>The other side is invited</b><span>They are told about the dispute and asked to resolve it here instead of in court.</span></li>
         <li><b>Everyone signs</b><span>All parties accept the privacy policy and e-sign an agreement to arbitrate.</span></li>
-        <li><b>Upload documents</b><span>Each side uploads the contract, correspondence, invoices and any other evidence.</span></li>
+        <li><b>Upload documents</b><span>Each side uploads agreements, emails, invoices, photos and any other evidence.</span></li>
         <li><b>Assessment and fee</b><span>We set out what is agreed, what is disputed and the scope, then quote the fee, split equally.</span></li>
         <li><b>Last call for evidence</b><span>Each side is asked if there is anything more. New material can be answered by the other side.</span></li>
         <li><b>Reasoned decision</b><span>A summary first, then the decision, then the detailed reasons and the law relied on.</span></li>
@@ -111,7 +112,7 @@
   <div class="band paper">
     <div class="wrap">
       <h2>Why agree to Judgingly instead of going to court</h2>
-      <p class="sub">If the other side won't join, the person who registered the dispute can still go to court. For most contract disputes that is the slower and costlier road.</p>
+      <p class="sub">If the other side won't join, the person who registered the dispute can still go to court. For most disputes that is the slower and costlier road.</p>
       <div class="vs">
         <div class="vs-col">
           <h3>Judgingly</h3>
@@ -155,6 +156,17 @@
     </div>
   </div>
 
+  <div class="band paper" id="bills">
+    <div class="wrap two">
+      <div>
+        <h2>Using a lawyer? Check the bill before you pay it</h2>
+        <p>Upload your lawyer's invoice and the work it covers. Judgingly will assess how legally complex the matter is and how many hours the work should reasonably take, then check the invoice line by line for double billing, padded hours, work that wasn't needed and charges that don't match the agreed rates.</p>
+        <p class="fine">Coming soon. This section is being built now.</p>
+      </div>
+      <div class="end"><button class="btn" disabled aria-disabled="true">Check a lawyer's bill</button></div>
+    </div>
+  </div>
+
   <div class="band teal">
     <div class="wrap two">
       <div>
@@ -187,14 +199,15 @@
           <button type="button" class="btn ghost small" id="s-add">Add another party</button>
         </fieldset>
         <fieldset>
-          <legend>The contract and the dispute</legend>
+          <legend>The dispute</legend>
           <div class="grid2">
-            <label>Contract name<input id="s-ctitle" placeholder="Supply agreement"></label>
-            <label>Date signed<input id="s-cdate" type="date"></label>
-            <label>Governing law<select id="s-juris"></select></label>
-            <label>Type of contract<select id="s-cat"></select></label>
+            <label>Short title<input id="s-title" placeholder="Unpaid invoice for kitchen joinery"></label>
+            <label>Type of dispute<select id="s-cat"></select></label>
+            <label>Where it is governed<select id="s-juris"></select></label>
+            <label>Agreement it is about (optional)<input id="s-ctitle" placeholder="Supply contract, lease, quote"></label>
+            <label>Date of that agreement (optional)<input id="s-cdate" type="date"></label>
           </div>
-          <label>What went wrong<textarea id="s-summary" rows="5" required placeholder="What each side promised, what happened, and why you say the contract was breached."></textarea></label>
+          <label>What went wrong<textarea id="s-summary" rows="5" required placeholder="What happened, what each side did or promised, and why you say you are owed something."></textarea></label>
           <div class="grid2">
             <label>Outcome you want<input id="s-remedy" placeholder="Refund of the deposit"></label>
             <label>Amount claimed, if any<input id="s-amount" inputmode="decimal" placeholder="12000"></label>
@@ -230,7 +243,7 @@
 
 <footer class="band foot">
   <div class="wrap two">
-    <p><b>Judgingly</b> is a prototype of AI arbitration for contract disputes. It is not yet operating, does not give legal advice, and nothing on this site is a real decision.</p>
+    <p><b>Judgingly</b> is a prototype of AI dispute resolution. It is not yet operating, does not give legal advice, and nothing on this site is a real decision.</p>
     <p class="end"><a href="#privacy">Privacy</a> · <a href="#start">Register a dispute</a> · <a href="#case">My case</a></p>
   </div>
 </footer>

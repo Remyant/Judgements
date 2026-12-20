@@ -45,8 +45,9 @@ export function createCase(input, svc) {
   const at = now();
   const c = {
     id: uid('c_'), ref: 'JG-' + Math.floor(100000 + Math.random() * 900000), createdAt: at,
-    jurisdiction: input.jurisdiction || CONFIG.jurisdictions[0], category: input.category || 'Other contract',
-    contract: { title: input.contract?.title || 'Contract between the parties', date: input.contract?.date || '' },
+    jurisdiction: input.jurisdiction || CONFIG.jurisdictions[0], category: input.category || 'Other',
+    title: (input.title || '').trim() || input.category || 'Dispute',
+    contract: { title: input.contract?.title || '', date: input.contract?.date || '' },
     claim: { summary: input.claim.summary, remedy: input.claim.remedy || '', amount: input.claim.amount || '', currency: input.claim.currency || CONFIG.currency },
     parties: [
       { id: uid('p_'), role: 'claimant', ...pick(input.claimant), joined: true, consent: { privacy: at, training: at, version: input.consent.version || 'draft-0' } },
@@ -68,7 +69,7 @@ const pick = p => ({ name: p.name.trim(), email: p.email.trim(), org: (p.org || 
 export function invitation(c, p) {
   return `Hello ${p.name},
 
-${c.parties[0].name} has registered a contract dispute with you on Judgingly (case ${c.ref}).
+${c.parties[0].name} has registered a dispute with you on Judgingly (case ${c.ref}).
 
 Their summary: ${c.claim.summary}
 

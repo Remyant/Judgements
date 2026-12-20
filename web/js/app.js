@@ -54,7 +54,7 @@ function renderPrivacy() {
 }
 
 /* ---------- start form ---------- */
-const F = ['s-name', 's-email', 's-org', 's-ctitle', 's-cdate', 's-juris', 's-cat', 's-summary', 's-remedy', 's-amount', 's-privacy', 's-training'];
+const F = ['s-title', 's-name', 's-email', 's-org', 's-ctitle', 's-cdate', 's-juris', 's-cat', 's-summary', 's-remedy', 's-amount', 's-privacy', 's-training'];
 const val = el => el.type === 'checkbox' ? el.checked : el.value;
 function draft() { return S.draft || (S.draft = { f: {}, resps: [{ name: '', email: '', org: '' }] }); }
 function renderResps() {
@@ -88,7 +88,7 @@ $('s-resps').addEventListener('click', e => {
 $('s-sample').addEventListener('click', () => {
   S.draft = { f: {
     's-name': 'Sam Okafor', 's-email': 'sam@riverbend.example', 's-org': 'Riverbend Joinery',
-    's-ctitle': 'Kitchen fit-out subcontract', 's-cdate': '2026-06-02', 's-juris': 'Australia', 's-cat': 'Construction',
+    's-title': 'Unpaid balance for kitchen joinery', 's-ctitle': 'Kitchen fit-out subcontract', 's-cdate': '2026-06-02', 's-juris': 'Australia', 's-cat': 'Construction',
     's-summary': 'Riverbend built and installed joinery for 14 apartments under the subcontract. Harbour Fitouts has paid 60% and is withholding the final $18,400, saying the benches were installed late. The delay was caused by Harbour changing the benchtop material on 3 August, which the contract allows for with a time extension.',
     's-remedy': 'Payment of the outstanding balance', 's-amount': '18400', 's-privacy': false, 's-training': false,
   }, resps: [{ name: 'Jordan Lee', email: 'jordan@harbourfitouts.example', org: 'Harbour Fitouts' }] };
@@ -103,7 +103,7 @@ $('start-form').addEventListener('submit', e => {
     const c = W.createCase({
       claimant: { name: f('s-name'), email: f('s-email'), org: f('s-org') },
       respondents: d.resps.filter(r => r.name || r.email),
-      contract: { title: f('s-ctitle'), date: f('s-cdate') },
+      title: f('s-title'), contract: { title: f('s-ctitle'), date: f('s-cdate') },
       jurisdiction: f('s-juris'), category: f('s-cat'),
       claim: { summary: f('s-summary'), remedy: f('s-remedy'), amount: f('s-amount') },
       consent: { privacy: $('s-privacy').checked, training: $('s-training').checked, version: svc.contracts.privacyPolicy().version },
@@ -145,7 +145,7 @@ function head(c, m) {
   return `<div class="case-head band"><div class="wrap">
     <div class="meta"><span>Case ${esc(c.ref)}</span><span>${esc(c.jurisdiction)}</span><span>${esc(c.category)}</span>${c.round ? `<span>Appeal ${c.round} of ${CONFIG.maxAppeals}</span>` : ''}</div>
     <h1>${esc(c.parties[0].name)} v ${esc(c.parties.slice(1).map(p => p.name).join(', '))}</h1>
-    <div class="meta"><span>${esc(c.contract.title)}</span><span>Now: <b style="color:#fff">${esc(label)}</b></span></div>
+    <div class="meta"><span>${esc(c.title || c.contract.title)}</span><span>Now: <b style="color:#fff">${esc(label)}</b></span></div>
     <div class="as" role="group" aria-label="View the case as"><span>Viewing as</span>
       ${c.parties.map(p => `<button data-act="actor" data-id="${esc(p.id)}" aria-pressed="${p.id === m.id}">${esc(p.name)} · ${p.role === 'claimant' ? 'registered it' : 'other party'}</button>`).join('')}
     </div>
@@ -185,7 +185,7 @@ function action(c, m) {
   switch (c.stage) {
     case 'invited':
       if (m.role === 'respondent' && m.joined === null) return P(`${esc(c.parties[0].name)} wants to resolve a dispute with you`, `
-        <p>${esc(c.parties[0].name)} has registered a dispute about "${esc(c.contract.title)}" and invited you to settle it with Judgingly.</p>
+        <p>${esc(c.parties[0].name)} has registered a dispute about "${esc(c.title || c.contract.title)}" and invited you to settle it with Judgingly.</p>
         <div class="box">${esc(c.claim.summary)}</div>
         <ul><li>You pay only for the computing it takes to review the documents, split equally.</li>
         <li>You get a written decision with every reason set out.</li><li>Either side can appeal, up to ${CONFIG.maxAppeals} times.</li></ul>
@@ -218,7 +218,7 @@ function action(c, m) {
     }
     case 'documents':
       return P('Upload your documents', `
-        <p>Add the contract, correspondence, invoices, photos and anything else you want considered. Everything you upload is shared with the other parties.</p>
+        <p>Add agreements, correspondence, invoices, photos and anything else you want considered. Everything you upload is shared with the other parties.</p>
         ${m.docsDone ? '' : uploader('PDF, Word, images or text. The fee is based on how many pages there are.')}
         ${m.docsDone ? `<p>You've finished uploading. Waiting for ${esc(W.waitingOn(c).map(p => p.name).join(', '))}.</p>`
           : `<button class="btn seal" data-act="docs-done">I've finished uploading</button>`}`);
@@ -346,7 +346,7 @@ async function sample() {
   const c = W.createCase({
     claimant: { name: 'Sam Okafor', email: 'sam@riverbend.example', org: 'Riverbend Joinery' },
     respondents: [{ name: 'Jordan Lee', email: 'jordan@harbourfitouts.example', org: 'Harbour Fitouts' }],
-    contract: { title: 'Kitchen fit-out subcontract', date: '2026-06-02' }, jurisdiction: 'Australia', category: 'Construction',
+    title: 'Unpaid balance for kitchen joinery', contract: { title: 'Kitchen fit-out subcontract', date: '2026-06-02' }, jurisdiction: 'Australia', category: 'Construction',
     claim: { summary: 'Riverbend built and installed joinery for 14 apartments. Harbour Fitouts has paid 60% and is withholding the final $18,400, saying the benches were installed late. Riverbend says the delay came from Harbour changing the benchtop material on 3 August.', remedy: 'Payment of the outstanding balance', amount: '18400' },
     consent: { privacy: true, training: true },
   }, svc);

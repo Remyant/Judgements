@@ -16,17 +16,17 @@ export const analysis = {
     const claimant = c.parties[0];
     const agreed = [
       `The parties are ${names(c).join(' and ')}.`,
-      `The dispute arises under the contract "${c.contract.title}"${c.contract.date ? ` dated ${date(c.contract.date)}` : ''}.`,
+      c.contract.title ? `The dispute concerns "${c.contract.title}"${c.contract.date ? ` dated ${date(c.contract.date)}` : ''}.` : `The dispute is about: ${c.title}.`,
       `All parties signed the Judgingly arbitration agreement and accept its outcome, subject to appeal.`,
     ];
     const disputed = [`${claimant.name} says: ${c.claim.summary}`];
     for (const p of c.parties.slice(1)) if (p.position) disputed.push(`${p.name} says: ${p.position}`);
     const infoRequests = c.parties
       .filter(p => !c.docs.some(d => d.partyId === p.id))
-      .map(p => ({ partyId: p.id, text: `${p.name} has not provided any documents. A copy of the contract and any correspondence about the dispute would help.` }));
+      .map(p => ({ partyId: p.id, text: `${p.name} has not provided any documents. Any agreement, correspondence, receipts or photos about the dispute would help.` }));
     return {
       stub: true, agreed, disputed, infoRequests,
-      scope: `Whether ${c.parties.slice(1).map(p => p.name).join(' and ')} breached "${c.contract.title}", and if so what remedy is owed to ${claimant.name}, up to the ${c.claim.amount ? 'amount claimed' : 'remedy sought'}. Governing law: ${c.jurisdiction}.`,
+      scope: `Whether ${c.parties.slice(1).map(p => p.name).join(' and ')} is liable to ${claimant.name} in "${c.title}", and if so what remedy is owed to ${claimant.name}, up to the ${c.claim.amount ? 'amount claimed' : 'remedy sought'}. Governing law: ${c.jurisdiction}.`,
     };
   },
 
@@ -65,7 +65,7 @@ Parties
 ${parties}
 
 1. Dispute. The parties agree to resolve the following dispute through Judgingly: ${c.claim.summary}
-   Contract: "${c.contract.title}"${c.contract.date ? `, dated ${date(c.contract.date)}` : ''}.
+   Title: ${c.title}.${c.contract.title ? `\n   Related agreement: "${c.contract.title}"${c.contract.date ? `, dated ${date(c.contract.date)}` : ''}.` : ''}
    Remedy sought: ${c.claim.remedy || 'as stated by the claimant'}${c.claim.amount ? ` (${c.claim.currency} ${c.claim.amount})` : ''}.
 
 2. Governing law. The dispute is decided under the law of ${c.jurisdiction}.
